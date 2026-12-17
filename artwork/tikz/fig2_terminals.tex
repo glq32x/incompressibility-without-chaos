@@ -1,0 +1,56 @@
+% Copyright 2026 Liqun Gao
+% SPDX-License-Identifier: CC-BY-NC-4.0
+% https://creativecommons.org/licenses/by-nc/4.0/
+% Vector artwork, coordinates in pt. Compile with XeLaTeX.
+\documentclass{article}
+\usepackage{amsmath,amssymb,lmodern,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{172F41}
+\definecolor{muted}{HTML}{486070}
+\definecolor{grid}{HTML}{CCD9DF}
+\definecolor{ocean}{HTML}{006C89}
+\definecolor{rust}{HTML}{BE4B20}
+\definecolor{pale}{HTML}{E7F3F6}
+\definecolor{warm}{HTML}{F9EBE2}
+\definecolor{sun}{HTML}{D98B26}
+\tikzset{every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\sffamily\fontsize{9.5}{11}\selectfont},
+head/.style={font=\sffamily\fontsize{11}{12}\bfseries\selectfont,anchor=west},
+small/.style={font=\sffamily\fontsize{8.5}{10}\selectfont},
+axis/.style={draw=muted,line width=.6pt},guide/.style={draw=grid,line width=.45pt},
+one/.style={draw=ocean,line width=1.4pt},two/.style={draw=rust,line width=1.35pt,dash pattern=on 4pt off 2.6pt},
+arr/.style={-{Stealth[length=5pt,width=4pt]}},st/.style={-{Stealth[length=4pt,width=3.5pt]}}}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\begin{document}
+\setbox0=\hbox{\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (510,-144);
+\node[head] at (5.0000,-12.0000) {(a)  Equilateral triangle};
+\node[head] at (257.0000,-12.0000) {(b)  Rectangle};
+\draw[guide] (242.0000,-5.0000) -- (242.0000,-145.0000);
+\path[fill=pale,draw=ocean,line width=1.15pt] (118.0000,-51.4500) -- (79.0000,-119.0000) -- (157.0000,-119.0000) -- cycle;
+\path[fill=rust,draw=white,line width=.65pt] (118.0000,-51.4500) circle[radius=4.0000pt];
+\node[] at (118.0000,-39.4500) {$z$};
+\path[fill=ocean,draw=white,line width=.65pt] (79.0000,-119.0000) circle[radius=4.0000pt];
+\node[] at (79.0000,-130.0000) {$s_1$};
+\path[fill=ocean,draw=white,line width=.65pt] (157.0000,-119.0000) circle[radius=4.0000pt];
+\node[] at (157.0000,-130.0000) {$s_2$};
+\path[fill=pale,draw=ocean,line width=1.15pt] (299.0000,-41.0000) -- (299.0000,-119.0000) -- (455.0000,-119.0000) -- (455.0000,-41.0000) -- cycle;
+\path[fill=rust,draw=white,line width=.65pt] (299.0000,-41.0000) circle[radius=4.0000pt];
+\node[] at (299.0000,-29.0000) {$z$};
+\path[fill=ocean,draw=white,line width=.65pt] (299.0000,-119.0000) circle[radius=4.0000pt];
+\node[] at (299.0000,-130.0000) {$s_1$};
+\path[fill=ocean,draw=white,line width=.65pt] (455.0000,-119.0000) circle[radius=4.0000pt];
+\node[] at (455.0000,-130.0000) {$s_2$};
+\path[fill=ocean,draw=white,line width=.65pt] (455.0000,-41.0000) circle[radius=4.0000pt];
+\node[] at (455.0000,-29.0000) {$s_3$};
+\node[] at (118.0000,-95.0000) {$\Delta=3/2$};
+\node[] at (377.0000,-80.0000) {$\Delta=3$};
+\node[text=muted] at (89.0000,-81.0000) {$1$};
+\node[text=muted] at (147.0000,-81.0000) {$1$};
+\node[text=muted] at (118.0000,-129.0000) {$1$};
+\node[text=muted] at (377.0000,-129.0000) {$2$};
+\node[text=muted] at (466.0000,-80.0000) {$1$};
+\end{tikzpicture}}
+\hoffset=-1in\voffset=-1in
+\shipout\hbox{\special{papersize=510pt,144pt}\box0}
+\end{document}
+

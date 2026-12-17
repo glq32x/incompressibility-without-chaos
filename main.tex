@@ -1,0 +1,106 @@
+% Copyright 2026 Liqun Gao
+% SPDX-License-Identifier: CC-BY-NC-4.0
+% Compile twice with XeLaTeX. The figure PDFs are included.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,graphicx,xcolor}
+\usepackage{fontspec}
+\newif\iflinkpackage
+\IfFileExists{kvsetkeys.sty}{\IfFileExists{hyperref.sty}{\linkpackagetrue}{\linkpackagefalse}}{\linkpackagefalse}
+\iflinkpackage
+\usepackage{hyperref}
+\else
+% A minimal XeTeX installation may lack hyperref's dependencies.
+\newcommand{\hypersetup}[1]{}
+\newcommand{\hypertarget}[2]{\special{pdf:dest (#1) [@thispage /FitH @ypos]}#2}
+\newcommand{\hyperlink}[2]{\begingroup\color{sea}\special{pdf:bann << /Subtype /Link /Border [0 0 0] /Dest (#1) >>}#2\special{pdf:eann}\endgroup}
+\newcommand{\href}[2]{\begingroup\color{sea}\special{pdf:bann << /Subtype /Link /Border [0 0 0] /A << /S /URI /URI (\detokenize{#1}) >> >>}#2\special{pdf:eann}\endgroup}
+\providecommand{\theHfigure}{\arabic{figure}}
+\AtBeginDocument{\special{pdf:docinfo << /Title (Incompressibility without chaos: temporal rank and information-sharing cost in bounded quasiperiodic orbit families) /Subject (An application to families of quasiperiodic orbits in the full spatial Newtonian three-body problem) /Author (Liqun Gao) >>}}
+\fi
+\definecolor{ink}{HTML}{172F41}
+\definecolor{sea}{HTML}{005D70}
+\definecolor{soft}{HTML}{526777}
+\definecolor{rulecolor}{HTML}{B2C5CC}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Incompressibility without chaos: temporal rank and information-sharing cost in bounded quasiperiodic orbit families},
+  pdfauthor={Liqun Gao},pdfsubject={An application to families of quasiperiodic orbits in the full spatial Newtonian three-body problem},
+  pdfkeywords={temporal rank, quasiperiodicity, tidal coupling, Hamiltonian dynamics, tensor networks}}
+\setlength{\textwidth}{455pt}
+\setlength{\textheight}{723pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{-43pt}
+\setlength{\headheight}{16pt}
+\setlength{\headsep}{17pt}
+\setlength{\footskip}{29pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.1pt plus .4pt}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{.91}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.70}
+\widowpenalty=9000 \clubpenalty=9000 \displaywidowpenalty=5000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\color{soft}Liqun Gao\hfill Incompressibility without chaos}\vskip4pt\hrule height.35pt}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hfill\small\sffamily\color{soft}\thepage\hfill}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-15pt plus -3pt minus -2pt}{6pt}{\sffamily\bfseries\fontsize{14}{16}\selectfont\raggedright\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-11pt plus -3pt minus -1pt}{4pt}{\sffamily\bfseries\fontsize{11.7}{14}\selectfont\raggedright\color{ink}}}
+\long\def\@makecaption#1#2{\vskip 5pt\begingroup\fontsize{9.7}{11.7}\selectfont\noindent{\sffamily\bfseries\color{sea}#1.}\quad #2\par\endgroup}
+\makeatother
+\pagestyle{paper}
+\newcommand{\result}[2]{\par\addvspace{6pt}\noindent{\sffamily\bfseries\color{sea}#1.}\enspace\textbf{#2.}\enspace\ignorespaces}
+\newcommand{\bentry}[2]{\par\noindent\hangindent=1.6em\hangafter=1\hypertarget{bib:#1}{}#2\par}
+\newcommand{\citework}[2]{\hyperlink{bib:#1}{#2}}
+\newcommand{\paperfigure}[3]{\begin{figure}[!htb]\centering
+\includegraphics[width=\linewidth]{figures/#1.pdf}\caption{#2}\label{fig:#3}\end{figure}}
+\providecommand{\theHfigure}{\arabic{figure}}
+\begin{document}
+\special{pdf:docinfo << /Rights (CC BY-NC 4.0) /Copyright (Copyright 2026 Liqun Gao) >>}
+\thispagestyle{plain}
+\vspace*{-43.1pt}
+\begin{center}
+{\sffamily\bfseries\color{ink}\fontsize{21.5}{22.5}\selectfont
+Incompressibility without chaos:\\[2pt]\fontsize{17.8}{20.5}\selectfont temporal rank and information-sharing cost\\in bounded quasiperiodic orbit families\par}
+\vskip6pt
+{\fontsize{12.3}{14.6}\selectfont\itshape
+An application to families of quasiperiodic orbits\\in the full spatial Newtonian three-body problem\par}
+\vskip9pt
+{\large\bfseries Liqun Gao\par}
+\vskip2pt
+{\small Doctoral student, School of Computer and Information Technology\\
+Shanxi University, Taiyuan, China\\[2pt]
+\href{mailto:aliqungao@126.com}{aliqungao@126.com}\par}
+\end{center}
+\noindent{\color{rulecolor}\rule{\linewidth}{.55pt}}\par
+
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/temporal-rank}
+\input{sections/three-body}
+\input{sections/frequency-sharing}
+\input{sections/conclusions}
+\input{sections/acknowledgments}
+\clearpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\input{sections/appendix-a}
+\input{sections/appendix-b}
+\input{sections/appendix-c}
+\input{sections/appendix-d}
+\input{sections/appendix-e}
+% Keep the appendix figures after the text that introduces them.
+\makeatletter
+\renewcommand{\paperfigure}[3]{\par\addvspace{9pt}\noindent
+\begin{minipage}{\linewidth}
+\def\@captype{figure}\centering
+\includegraphics[width=\linewidth]{figures/#1.pdf}\caption{#2}\label{fig:#3}
+\end{minipage}\par\addvspace{9pt}}
+\makeatother
+\input{sections/appendix-f}
+\input{sections/references}
+\end{document}

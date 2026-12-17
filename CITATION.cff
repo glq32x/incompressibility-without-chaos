@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these materials."
+title: "Reproducible figures for Incompressibility without chaos"
+version: "R4.2"
+license: CC-BY-NC-4.0
+authors:
+  - family-names: "Gao"
+    given-names: "Liqun"
+    affiliation: "School of Computer and Information Technology, Shanxi University, Taiyuan, China"
+    email: "aliqungao@126.com"
+preferred-citation:
+  type: article
+  title: "Incompressibility without chaos: temporal rank and information-sharing cost in bounded quasiperiodic orbit families — An application to families of quasiperiodic orbits in the full spatial Newtonian three-body problem"
+  authors:
+    - family-names: "Gao"
+      given-names: "Liqun"
+      affiliation: "School of Computer and Information Technology, Shanxi University, Taiyuan, China"
+  year: 2026
+  version: "R4.2"
+  notes: "Preprint"

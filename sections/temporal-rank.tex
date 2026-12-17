@@ -1,0 +1,59 @@
+\section{Temporal rank of bounded families of Hamiltonian orbits}
+
+\subsection{Optimal approximation of the joint response}
+
+For a fixed number $r$ of shared time curves, how accurately can we represent the entire family? Let $E$ be a bounded measurable set of initial states $z=\left(X,Y\right)$ with volume $\left\lvert E\right\rvert >0$. On the observation window $\left[0,T\right]$ with $T>0$, two one-sided terms account for the separate contributions of the two groups of initial variables. The shared time curves approximate the remaining joint response. Specifically, for a nonnegative integer $r$, we approximate the observable $F_{t}\left(X,Y\right)$ by
+\begin{equation}
+  \hat{F}_{t}\left(X,Y\right)=u_{t}\left(X\right)+v_{t}\left(Y\right)+\sum_{j=1}^{r} A_{j}\left(X,Y\right)b_{j}\left(t\right).
+  \tag{1}\label{eq:1}
+\end{equation}
+
+The one-sided terms $u_{t},v_{t}$ may vary with time. The integer $r$ counts only the curves $b_{j}$ shared by all initial states. The weights $A_{j}$ depend only on the initial state. Write $H_{E}=L^{2}\left(E,dz\right)$. At time $t$, the root-mean-square error is $d\left(t\right)=\Vert F_{t}-\hat{F}_{t}\Vert_{H_{E}}/\sqrt{\left\lvert E\right\rvert}$. We define the optimal time-averaged and worst-time errors by
+\begin{equation}
+  D_{r,2}^{2}=\inf_{\hat{F}}\frac{1}{T}\int_{0}^{T} d\left(t\right)^{2}dt,\qquad D_{r,\infty}=\inf_{\hat{F}}\sup_{0\le t\le T}d\left(t\right).
+  \tag{2}\label{eq:2}
+\end{equation}
+
+The infima range over all admissible approximations of the form \eqref{eq:1}. Whenever $T$ changes, we may choose all the one-sided terms, weights and shared time curves anew. For $p\in \{2,\infty \}$ and tolerance $\varepsilon >0$, the temporal rank $R_{p}\left(T,E,\varepsilon \right)$ is defined by the condition $D_{r,p}\left(T,E\right)\le \varepsilon$. It is the smallest nonnegative integer $r$ meeting this condition, or $+\infty$ if none exists.
+
+To compare the joint responses at different times in a single space, let $\mathcal{A}_{E}$ be the closure in $H_{E}$ of all sums of one-sided terms. Orthogonally projecting $F_{t}$ onto $\mathcal{A}_{E}^{\perp}$ gives the joint response $B_{t}=P_{\mathcal{A}_{E}^{\perp}}F_{t}$. As Appendix~A.1 shows, after eliminating the one-sided terms, \eqref{eq:2} amounts to finding a single subspace of dimension at most $r$ that best approximates the entire family of responses $B_{t}$. When $E=E_{X}\times E_{Y}$, this projection reduces to the familiar double centering in \eqref{eq:F10}. We subtract the average over each group of initial variables and add back the overall average (\citework{Owen2013}{Owen, 2013}).
+
+\subsection{Scaling and linear growth of temporal rank}
+
+Under Newtonian gravity, multiplying all distances by the same factor divides the potential energy by that factor. As a consequence, geometrically similar orbits evolve at rates that depend on their scale (\citework{Sloan2018}{Sloan, 2018}). For example, under Newtonian scaling, quadrupling the size of an orbit increases the time to reach the corresponding position by a factor of eight. To study how such differences in rate affect temporal rank, we retain the form of the kinetic energy and replace the Newtonian potential by a general homogeneous potential. Let the configuration variables $x,y\in \mathbb{R}^{d}$ have conjugate momenta $\pi_{x},\pi_{y}$. Set $X=\left(x,\pi_{x}\right)$ and $Y=\left(y,\pi_{y}\right)$. For a potential $V$ homogeneous of degree $k$, consider the Hamiltonian $\mathcal{H}$ given by
+\begin{equation}
+  \mathcal{H}=\frac{1}{2}\pi_{x}^{\top}M_{x}^{-1}\pi_{x}+\frac{1}{2}\pi_{y}^{\top}M_{y}^{-1}\pi_{y}+V\left(x,y\right),\qquad V\left(\lambda x,\lambda y\right)=\lambda^{k}V\left(x,y\right).
+  \tag{3}\label{eq:3}
+\end{equation}
+
+Here $M_{x},M_{y}$ are fixed real symmetric positive definite matrices, $k\ne 2$ and $\lambda >0$. We exclude potentials homogeneous of degree two because scaling then leaves the rate of evolution unchanged. The potential $V$ is smooth on an open set $\mathcal{O}\subset \mathbb{R}^{2d}$ invariant under positive dilations. On the phase space $\mathcal{D}=\mathcal{O}\times \mathbb{R}^{2d}$, denote the Hamiltonian flow by $\Phi^{t}$. Given $f\in C^{1}\left(\mathcal{D};\mathbb{R}\right)$, set $F_{t}=f\circ \Phi^{t}$ and write $Lf=\left.\partial_{t}F_{t}\right\rvert_{t=0}$ for the derivative along the flow.
+
+To control the extent of the orbits and the volume of the initial set uniformly across observation windows, fix a compact set $\mathcal{C}\subset \mathcal{D}$ and a lower bound on volume $v_{*}>0$. The initial set $E$ may vary with $T$, subject to
+\begin{equation}
+  |E|\ge v_{*},\qquad \Phi^{t}z\in \mathcal{C}\quad \left(z\in E,\;0\le t\le T\right).
+  \tag{4}\label{eq:4}
+\end{equation}
+
+We also require the observable to vary along the flow and the coupling between the two groups of variables to be nondegenerate. On $\mathcal{C}$, we assume that at almost every point $z$ the derivative $Lf$ along the flow and the matrix $V_{xy}$ of mixed derivatives satisfy
+\begin{equation}
+  Lf\left(z\right)\ne 0,\qquad \det V_{xy}\left(z\right)\ne 0,\qquad V_{xy}=\left(\frac{\partial^{2}V}{\partial x_{i}\partial y_{j}}\right)_{i,j=1}^{d}.
+  \tag{5}\label{eq:5}
+\end{equation}
+
+\result{Theorem~1}{Linear growth of temporal rank} Suppose that \eqref{eq:3} and \eqref{eq:5} hold. For fixed $\mathcal{H},f,\mathcal{C},v_{*}$, there exist constants $a,b>0$ and $c\ge 0$ depending only on these data such that for every pair $T,E$ satisfying \eqref{eq:4} and every integer $r\ge 1$,
+\begin{equation}
+  a-\frac{br+c}{T}\le D_{r,2}^{2}\le D_{r,\infty}^{2}\le \frac{M^{2}T^{2}}{4r^{2}},\qquad M=\max_{\mathcal{C}}|Lf|.
+  \tag{6}\label{eq:6}
+\end{equation}
+
+The lower bound in \eqref{eq:6} also holds for $r=0$. Thus, for every $\varepsilon >0$, the definition of temporal rank gives
+\begin{equation}
+  \frac{\left(a-\varepsilon^{2}\right)T-c}{b}\le R_{2}\le R_{\infty}\le \lceil MT/\left(2\varepsilon \right)\rceil.
+  \tag{7}\label{eq:7}
+\end{equation}
+
+These bounds determine the growth rate. Fix $0<\varepsilon <\sqrt{a}$. As $T\to \infty$, equation \eqref{eq:7} gives $R_{p}=\Theta_{\varepsilon}\left(T\right)$ for $p=2,\infty$, with constants uniform over all initial sets $E$ satisfying \eqref{eq:4}.
+
+To prove the upper bound, divide $\left[0,T\right]$ into $r$ equal subintervals and approximate $B_{t}$ on each by the joint response at its midpoint. This gives the last inequality in \eqref{eq:6}. The difficulty in proving the lower bound is that the one-sided terms can be chosen afresh at every instant. To bound their common contribution, we choose a subset of positive volume within the initial set. After a short time $h>0$, the flow maps this subset back into the initial set. Taking each of these two times as the origin gives two decompositions of the same observable increment. Nondegeneracy of $V_{xy}$ yields the uniform estimate \eqref{eq:B4} for the product of the orthogonal projections onto the two corresponding spaces of one-sided predictors.
+
+The increment is the difference between two observations taken a time $h$ apart on the same orbit. To estimate its projection in a fixed direction, we multiply the configuration variables by $\lambda$ and the momenta by $\lambda^{k/2}$. The resulting scaling $S_{\lambda}$ satisfies the conjugacy relation $\Phi^{t}S_{\lambda}=S_{\lambda}\Phi^{\alpha t}$, where $\alpha=\lambda^{k/2-1}$. Since $k\ne 2$, the rate of evolution is a strictly monotone function of scale. By \eqref{eq:B3}, the time integral of the squared norm of the increment $\xi_{s}$ grows at least linearly with $T$. Scale averaging and time differencing give a uniform bound on the integrated squared magnitude of the projection of $\xi_{s}$ onto any fixed unit vector (see \eqref{eq:B8}). The sum of these integrals over $r$ orthonormal directions therefore grows at most linearly with the number of directions. Combining this estimate with \eqref{eq:B4} for the one-sided terms gives the lower bound in \eqref{eq:6} (Appendix~B.5). The bound holds simultaneously for all admissible approximations on each window, even if all time curves are chosen anew. To apply Theorem~1, we must first specify how to group the initial variables, since this choice determines the mixed derivatives in \eqref{eq:5}.

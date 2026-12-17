@@ -1,0 +1,77 @@
+% Copyright 2026 Liqun Gao
+% SPDX-License-Identifier: CC-BY-NC-4.0
+% https://creativecommons.org/licenses/by-nc/4.0/
+% Vector artwork, coordinates in pt. Compile with XeLaTeX.
+\documentclass{article}
+\usepackage{amsmath,amssymb,lmodern,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{172F41}
+\definecolor{muted}{HTML}{486070}
+\definecolor{grid}{HTML}{CCD9DF}
+\definecolor{ocean}{HTML}{006C89}
+\definecolor{rust}{HTML}{BE4B20}
+\definecolor{pale}{HTML}{E7F3F6}
+\definecolor{warm}{HTML}{F9EBE2}
+\definecolor{sun}{HTML}{D98B26}
+\tikzset{every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\sffamily\fontsize{9.5}{11}\selectfont},
+head/.style={font=\sffamily\fontsize{11}{12}\bfseries\selectfont,anchor=west},
+small/.style={font=\sffamily\fontsize{8.5}{10}\selectfont},
+axis/.style={draw=muted,line width=.6pt},guide/.style={draw=grid,line width=.45pt},
+one/.style={draw=ocean,line width=1.4pt},two/.style={draw=rust,line width=1.35pt,dash pattern=on 4pt off 2.6pt},
+arr/.style={-{Stealth[length=5pt,width=4pt]}},st/.style={-{Stealth[length=4pt,width=3.5pt]}}}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\begin{document}
+\setbox0=\hbox{\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (510,-179);
+\draw[axis] (47.0000,-144.0000) -- (49.0000,-144.0000);
+\node[small,anchor=east] at (44.0000,-144.0000) {$0$};
+\draw[guide] (49.0000,-113.6203) -- (495.0000,-113.6203);
+\draw[axis] (47.0000,-113.6203) -- (49.0000,-113.6203);
+\node[small,anchor=east] at (44.0000,-113.6203) {$0.75$};
+\draw[guide] (49.0000,-83.2405) -- (495.0000,-83.2405);
+\draw[axis] (47.0000,-83.2405) -- (49.0000,-83.2405);
+\node[small,anchor=east] at (44.0000,-83.2405) {$1.5$};
+\draw[guide] (49.0000,-52.8608) -- (495.0000,-52.8608);
+\draw[axis] (47.0000,-52.8608) -- (49.0000,-52.8608);
+\node[small,anchor=east] at (44.0000,-52.8608) {$2.25$};
+\draw[guide] (49.0000,-22.4810) -- (495.0000,-22.4810);
+\draw[axis] (47.0000,-22.4810) -- (49.0000,-22.4810);
+\node[small,anchor=east] at (44.0000,-22.4810) {$3$};
+\draw[axis] (49.0000,-144.0000) -- (49.0000,-146.0000);
+\node[small] at (49.0000,-153.0000) {$0$};
+\draw[axis] (131.5926,-144.0000) -- (131.5926,-146.0000);
+\node[small] at (131.5926,-153.0000) {$0.25$};
+\draw[axis] (214.1852,-144.0000) -- (214.1852,-146.0000);
+\node[small] at (214.1852,-153.0000) {$0.5$};
+\draw[axis] (296.7778,-144.0000) -- (296.7778,-146.0000);
+\node[small] at (296.7778,-153.0000) {$0.75$};
+\draw[axis] (379.3704,-144.0000) -- (379.3704,-146.0000);
+\node[small] at (379.3704,-153.0000) {$1$};
+\draw[axis] (461.9630,-144.0000) -- (461.9630,-146.0000);
+\node[small] at (461.9630,-153.0000) {$1.25$};
+\draw[axis] (49.0000,-16.0000) -- (49.0000,-144.0000);
+\draw[axis] (49.0000,-144.0000) -- (495.0000,-144.0000);
+\node[] at (272.0000,-169.0000) {Growth exponent $\beta$ of the term budget $J=\lfloor T^\beta\rfloor$};
+\node[rotate=90] at (11.0000,-80.0000) {Coefficient of $\log_2 T$};
+\draw[draw=muted,line width=.55pt,dash pattern=on 2.5pt off 2.5pt] (214.1852,-144.0000) -- (214.1852,-17.6203);
+\draw[draw=muted,line width=.55pt,dash pattern=on 2.5pt off 2.5pt] (379.3704,-144.0000) -- (379.3704,-17.6203);
+\draw[one] (49.0000,-22.4810) -- (379.3704,-144.0000);
+\path[fill=ocean,draw=white,line width=.65pt] (214.1852,-83.2405) circle[radius=3.1000pt];
+\node[anchor=west,text=ocean] at (221.1852,-77.2405) {$1.5$};
+\draw[two] (49.0000,-83.2405) -- (379.3704,-144.0000);
+\path[fill=rust,draw=white,line width=.65pt] (214.1852,-113.6203) circle[radius=3.1000pt];
+\node[anchor=west,text=rust] at (221.1852,-107.6203) {$0.75$};
+\draw[one] (379.3704,-144.0000) -- (495.0000,-144.0000);
+\draw[two] (379.3704,-144.0000) -- (495.0000,-144.0000);
+\node[text=muted,anchor=west] at (220.1852,-26.9367) {$J=\lfloor\sqrt{T}\rfloor$};
+\draw[one] (267.0000,-41.0000) -- (284.0000,-41.0000);
+\node[anchor=west] at (288.0000,-41.0000) {Rectangle, $\Delta=3$};
+\draw[two] (267.0000,-58.0000) -- (284.0000,-58.0000);
+\node[anchor=west] at (288.0000,-58.0000) {Triangle, $\Delta=3/2$};
+\node[small,text=muted] at (437.1852,-118.0759) {Both layouts};
+\node[small,text=muted] at (437.1852,-131.4430) {$0$ for $\beta\geq1$};
+\end{tikzpicture}}
+\hoffset=-1in\voffset=-1in
+\shipout\hbox{\special{papersize=510pt,179pt}\box0}
+\end{document}
+

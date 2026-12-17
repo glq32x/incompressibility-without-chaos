@@ -1,0 +1,76 @@
+\section{Nondegeneracy and families of bounded orbits in the Newtonian three-body problem}
+
+\subsection{Differential gravitational acceleration and derivatives of the observables}
+
+Using the notation of Section~3.2, we first check that the matrix of mixed derivatives is invertible almost everywhere. Set $d_{1}=\Vert u\Vert^{-3}$, $d_{2}=\Vert w\Vert^{-3}$, and $\delta_{d}=d_{1}-d_{2}$, and denote the angle between the vectors $u,w$ by $\theta$. With $\hat{u}=u/\Vert u\Vert$, we have $Dg\left(u\right)=d_{1}\left(I-3\hat{u}\hat{u}^{\top}\right)$, where $I$ is the identity matrix of order three. If the vectors $u,w$ are noncollinear, choose $\hat{u}$ as the first basis vector in their plane. Normalize the projection of $w$ onto $u^{\perp}$ to obtain the second. Setting $\left(c,s\right)=\left(\cos \theta,\sin \theta \right)$, we find that the restriction of $Dg\left(u\right)-Dg\left(w\right)$ to this plane has matrix
+\begin{equation*}
+  \left(\begin{matrix}\delta_{d}-3d_{1}+3d_{2}c^{2} & 3d_{2}cs \\ 3d_{2}cs & \delta_{d}+3d_{2}s^{2}\end{matrix}\right).
+\end{equation*}
+
+Multiplying the determinant of this matrix by the eigenvalue $\delta_{d}$ in the normal direction and extending to the collinear case by continuity, we obtain
+\begin{equation}
+  \det \left(Dg\left(u\right)-Dg\left(w\right)\right)=-\delta_{d}\left(2\delta_{d}^{2}+9d_{1}d_{2}\sin^{2}\theta \right).
+  \tag{D1}\label{eq:D1}
+\end{equation}
+
+The equidistance locus $\{\Vert u\Vert^{2}=\Vert w\Vert^{2}\}$ is the zero set of a nonzero polynomial. Equations \eqref{eq:9} and \eqref{eq:D1} therefore imply that $V_{qR}$ is invertible almost everywhere. We next compute the derivatives of the two observables along the flow. The relative equation of motion in \eqref{eq:F3}, namely $\ddot{q}=-\mu g\left(q\right)+A$, together with \eqref{eq:F8}, gives $\dot{\mathcal{H}}_{0}=v\cdot A$ and $\dot{\ell}=q\times A$. Hence $Lr_{12}=q\cdot v/r_{12}$ and
+\begin{equation}
+  L\left(e^{2}\right)=\frac{2}{\mu^{2}}\left[\Vert \ell \Vert^{2}v+2\mathcal{H}_{0}(r_{12}^{2}v-\left(q\cdot v\right)q)\right]\cdot A.
+  \tag{D2}\label{eq:D2}
+\end{equation}
+
+To see that neither derivative vanishes identically, take $q=\rho e_{1}$, $R=De_{1}$, $D>\rho >0$, and $v=\sqrt{\mu /\rho}\left(e_{1}+e_{2}\right)$, where $e_{1},e_{2},e_{3}$ are the standard basis vectors of $\mathbb{R}^{3}$. Then $\mathcal{H}_{0}=0$, and $A$ is a nonzero multiple of $e_{1}$, so both $Lr_{12}$ and $L\left(e^{2}\right)$ are nonzero. Removing the three collision subspaces, each of codimension three, leaves the domain connected. Both derivatives are real analytic, so each zero set has measure zero. This proves Corollary~1.
+
+\subsection{Recovering positive phase-space volume from families of invariant tori}
+
+First consider the planetary three-body problem. Fix two distinct reference semimajor axes and the ratio of the planetary masses. If both planetary masses are sufficiently small relative to the central mass, a family of five-dimensional invariant tori carrying quasiperiodic motion exists near coplanar circular orbits (\citework{Fejoz2004}{Féjoz, 2004}, Theorem~63 and the final paragraph of its proof in the 2007 revision). Their union has positive volume in the twelve-dimensional phase space after reduction by translations. This property is preserved under the change to Jacobi coordinates.
+
+Next consider the lunar regime of the hierarchical three-body problem. Write the total angular momentum as $\mathbf{J}=\mu_{1}q\times v+\mu_{2}R\times V_{R}$ and fix its magnitude $C_{0}>0$. Under the hypotheses of Theorem~6.1 (\citework{Zhao2014}{Zhao, 2014}, see the 2013 preprint), a sufficiently small ratio of the inner to the outer semimajor axis yields a positive-measure family of collision-free four-dimensional invariant tori in the rotationally reduced phase space. On the level set $\mathbf{J}=C_{0}e_{3}$, at least one position vector is not parallel to its corresponding velocity. Hence $D\mathbf{J}$ has full rank, and rotations about the $e_{3}$ axis act freely. The quotient map is locally a product projection, so restoring the circle fibers lifts a set of positive measure in the eight-dimensional reduced space to a set of positive measure in the nine-dimensional level set. The rotational reconstruction described after Theorem~6.1 yields five-dimensional invariant tori on which the motion remains quasiperiodic.
+
+To pass from this nine-dimensional level set to the twelve-dimensional phase space, take a neighborhood of $C_{0}e_{3}$ and vary the angular momentum $\mathbf{j}\in \mathbb{R}^{3}$ within it. Choose rotations $Q_{\mathbf{j}}\in \mathrm{SO}\left(3\right)$ smoothly so that each sends $e_{3}$ to $\mathbf{j}/\Vert \mathbf{j}\Vert$, and apply the same rotation to both pairs of positions and momenta. By the Newtonian scaling law $\mathbf{J}\left(S_{\lambda}z\right)=\sqrt{\lambda}\,\mathbf{J}\left(z\right)$, the map
+\begin{equation}
+  \left(z,\mathbf{j}\right)\mapsto S_{\left(\Vert \mathbf{j}\Vert /C_{0}\right)^{2}}Q_{\mathbf{j}}z,\qquad \mathbf{J}\left(z\right)=C_{0}e_{3}
+  \tag{D3}\label{eq:D3}
+\end{equation}
+has a smooth local inverse. Indeed, the angular momentum of the image determines $\mathbf{j}$, and undoing the rotation and scaling recovers $z$. Thus \eqref{eq:D3} maps the product of the positive-measure set on the nine-dimensional level set and the three-dimensional open neighborhood to a set of positive twelve-dimensional volume. Rotations preserve the fundamental frequencies, and Newtonian scaling multiplies all the fundamental frequencies of a given orbit by the same positive factor. Each resulting orbit remains quasiperiodic and bounded and stays a positive distance from collisions.
+
+\subsection{A common compact set and arbitrarily long observation windows}
+
+We seek a subfamily of positive volume satisfying \eqref{eq:4} with a single compact set $\mathcal{C}$ for all observation times. Fix a system of units and set
+\begin{equation}
+  \mathcal{C}_{n}=\{z:\Vert z\Vert \le n,\;\min \left(\Vert q\Vert,\Vert u\Vert,\Vert w\Vert \right)\ge 1/n\},\qquad n=1,2,\ldots.
+  \tag{D4}\label{eq:D4}
+\end{equation}
+
+Let $E_{n}$ be the set of initial conditions whose orbits remain in the compact set $\mathcal{C}_{n}$ of \eqref{eq:D4} for all nonnegative times. By continuity of the flow and the continuation theorem for solutions confined to a compact set, it suffices to check that the solution exists and lies in that set at every nonnegative rational time. Thus $E_{n}$ is measurable. For either family of quasiperiodic orbits in Appendix~D.2, let $Q$ denote its measurable set of initial conditions. For each $z\in Q$, the invariant torus containing its orbit is compact and collision-free, so it lies in some $\mathcal{C}_{n}$. Hence $Q=\bigcup_{n\ge 1}\left(Q\cap E_{n}\right)$. Since $\left\lvert Q\right\rvert >0$, there is at least one $n$ such that $\left\lvert Q\cap E_{n}\right\rvert >0$. Fix such an index and set $E=Q\cap E_{n}$, $\mathcal{C}=\mathcal{C}_{n}$, and $v_{*}=\left\lvert E\right\rvert$. These same choices satisfy \eqref{eq:4} for every observation window. Every orbit in the selected subfamily is quasiperiodic.
+
+Conversely, consider the boundedness condition for fixed $\mathcal{C}$ and $v_{*}$. Suppose that for arbitrarily large $T$ there exists a set $E_{T}$ satisfying \eqref{eq:4}. For each positive integer $n$, let
+\begin{equation}
+  K_{n}=\{z\in \mathcal{C}:\Phi^{t}z\in \mathcal{C}\;\forall \,t\in \left[0,n\right]\}.
+  \tag{D5}\label{eq:D5}
+\end{equation}
+
+The sets $K_{n}$ in \eqref{eq:D5} are measurable and form a decreasing sequence. For each $n$, choose an admissible $T\ge n$. Then $E_{T}\subset K_{n}$, so $|K_{n}|\ge v_{*}$. Since $\mathcal{C}$ has finite volume, continuity of measure from above gives $|\bigcap_{n}K_{n}|\ge v_{*}$. Thus the set of initial conditions whose orbits stay in $\mathcal{C}$ for all nonnegative times has volume at least $v_{*}$.
+
+\subsection{Bounds on an entire box of initial conditions from a bounded subfamily}
+
+\result{Corollary~3}{Lower bound on the full box} Assume that the system and the observable satisfy the hypotheses of Theorem~1, including the nondegeneracy conditions. Let $K=K_{X}\times K_{Y}$ be a fixed box of initial conditions, and suppose that a subset $E_{T}\subset K$ satisfies \eqref{eq:4} on the observation window under consideration. Suppose the observable is defined almost everywhere on the full box and $F\left(t,z\right)=F_{t}\left(z\right)$ satisfies $F\in L^{2}\left(\left[0,T\right]\times K,dt\,dz\right)$. After double centering as in \eqref{eq:F10}, the time-averaged error $D_{r,2}\left(T,K\right)$ satisfies the following bound for every integer $r\ge 0$.
+\begin{equation}
+  D_{r,2}\left(T,K\right)^{2}\ge \frac{v_{*}}{|K|}\left(a-\frac{br+c}{T}\right).
+  \tag{D6}\label{eq:D6}
+\end{equation}
+
+To extend the error bound from the subset to the full box, let $R:H_{K}\to H_{E_{T}}$ denote restriction. Since $R\mathcal{A}_{K}\subset \mathcal{A}_{E_{T}}$, for almost every $t$ we have
+\begin{equation*}
+  P_{\mathcal{A}_{E_{T}}^{\perp}}RP_{\mathcal{A}_{K}^{\perp}}F_{t}=P_{\mathcal{A}_{E_{T}}^{\perp}}RF_{t}.
+\end{equation*}
+
+Restriction and orthogonal projection are contractions in the unnormalized norms and cannot increase the dimension of the approximation space. Thus \eqref{eq:A3} gives $|K|D_{r,2}\left(T,K\right)^{2}\ge |E_{T}|D_{r,2}\left(T,E_{T}\right)^{2}$. Equation \eqref{eq:6} and the volume bound $\left\lvert E_{T}\right\rvert \ge v_{*}$ now yield \eqref{eq:D6}. If the expression in parentheses is negative, the result follows directly from nonnegativity of the squared error. If the remaining orbits in the box can approach collisions arbitrarily closely, a derivative bound on the full box requires a separate estimate.
+
+\textbf{Similarity scaling of orbit families.} Finally, consider the effect of scaling on temporal rank. In the Newtonian three-body problem ($k=-1$), the scaling $S_{\lambda}$ multiplies both positions $q,R$ by $\lambda >0$ and both velocities $v,V_{R}$ by $\lambda^{-1/2}$. Thus $\mathcal{H}_{0}$ and $\ell$ scale by factors of $\lambda^{-1}$ and $\lambda^{1/2}$, respectively. Denote the degree of homogeneity of the observable $f$ by $\nu$. The inner binary separation $r_{12}$ has degree $\nu=1$, and the squared osculating eccentricity $e^{2}$ has degree $\nu=0$. The scaling is invertible separately within each of the two groups $X,Y$, and the volume factor cancels upon normalization. Applying the scaling and its inverse to \eqref{eq:1} and using the scaling conjugacy gives, for $p\in \{2,\infty \}$,
+\begin{equation}
+  F_{t}\left(S_{\lambda}z\right)=\lambda^{\nu}F_{t/\lambda^{3/2}}\left(z\right),\qquad R_{p}\left(T,S_{\lambda}E,\varepsilon \right)=R_{p}\left(T/\lambda^{3/2},E,\varepsilon /\lambda^{\nu}\right).
+  \tag{D7}\label{eq:D7}
+\end{equation}
+
+By \eqref{eq:D7}, for the separation $r_{12}$ at fixed absolute tolerance $\varepsilon$, a larger scale requires greater relative precision. For $e^{2}$, the temporal rank $R_{p}$ remains unchanged if we replace $E$ by $S_{\lambda}E$ and simultaneously multiply the observation time by $\lambda^{3/2}$.

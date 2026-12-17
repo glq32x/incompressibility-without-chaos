@@ -1,0 +1,63 @@
+\section{Wiring costs for shared frequencies and approximation~errors~in~ephemerides}
+
+\subsection{Frequency sharing across time intervals}
+
+The temporal rank $R_{p}$ gives the minimum number of shared time curves needed over the entire observation window. Suppose the observation consists of successive intervals whose durations are assigned to separate terminals. What is the wiring cost of approximating the same joint response? Fix an integer $n\ge 2$ and give interval $i$ the duration $t_{i}=Ts_{i}/n$, where $s_{1},\ldots,s_{n}$ are independent and uniformly distributed on $\left[0,1\right]$. By the composition law for the flow, the final state depends only on the initial state $z$ and the total duration $\sum_{i=1}^{n} t_{i}\le T$. The joint response as a function of the separate durations is therefore
+\begin{equation}
+  \mathcal{G}_{T}\left(z,s_{1},\ldots,s_{n}\right)=B_{T\bar{s}}\left(z\right),\qquad \bar{s}=\left(s_{1}+\cdots+s_{n}\right)/n.
+  \tag{10}\label{eq:10}
+\end{equation}
+
+For angular frequency $\omega$, the phase factor satisfies $e^{\mathrm{i}\omega \sum_{i} t_{i}}=\prod_{i} e^{\mathrm{i}\omega t_{i}}$. The phase factor for the total duration is thus the product of the phase factors for the individual intervals. All intervals can use the same index to identify this frequency. To estimate the wiring cost of sharing this index, we use the spectral value of a diagonal tensor in the plane (\citework{OpenAI2026a}{OpenAI, 2026a}). As in Figure~\ref{fig:2}, place the initial state $z$ and the duration parameters $s_{i}$ at $n+1$ distinct terminals in the plane. Let $\Delta$ denote half the perimeter of their convex hull, or the distance between the extreme terminals if they are collinear. For one bit shared by all terminals, the corresponding diagonal tensor has spectral value $\Delta$. This value is a lower bound on the wiring cost of generating the tensor exactly with a single network term.
+
+An edge $e$ has length $\left\lvert e\right\rvert$ and positive integer dimension $d_{e}$. Its endpoints share an index $i_{e}\in \{1,\ldots,d_{e}\}$. Each terminal selects a function of its local variable according to the indices on its incident edges. Auxiliary vertices return only scalars. Multiplying the outputs and summing over all edge indices gives a network term $V_{j}$ (\citework{Ye2018}{Ye and Lim, 2018}). We use $l$ terms, with sum $\hat{\mathcal{G}}=\sum_{j=1}^{l} V_{j}$, to approximate $\mathcal{G}_{T}$ in \eqref{eq:10}. For term $j$, let $\mathcal{E}_{j}$ be its edge set. The cost of an edge is its length times the base-two logarithm of the number of possible index values. To quantify the trade-off between the number of terms and their individual costs, we use the sum bound from arithmetic tensor geometry (\citework{OpenAI2026b}{OpenAI, 2026b}) and define the wiring cost $W_{j}$ of term $j$ and the exponential sum $\mathcal{B}$ by
+\begin{equation}
+  W_{j}=\sum_{e\in \mathcal{E}_{j}} \left\lvert e\right\rvert \log_{2}d_{e},\qquad \mathcal{B}=\sum_{j=1}^{l} 2^{W_{j}/\Delta}.
+  \tag{11}\label{eq:11}
+\end{equation}
+
+Fix the units of time and length. With the product probability measure $\left(dz/\left\lvert E\right\rvert \right)\,ds_{1}\cdots ds_{n}$, we measure error in the complex $L^{2}$ norm. Among approximations with error at most $\varepsilon$, denote the infimum of $\mathcal{B}$ by $\mathcal{B}_{\varepsilon}\left(T,E\right)$. When the number of terms is bounded, we also minimize the cost of the most expensive term. For an integer $J\ge 1$, impose the additional constraint $l\le J$ and denote the infimum of the maximum wiring cost $\max_{j}W_{j}$ by $W_{\varepsilon}\left(T,E;J\right)$.
+
+\paperfigure{fig2_terminals}{Placement of the initial-state terminal $z$ and the duration terminals $s_{i}$. (a) Unit equilateral triangle, $\Delta=3/2$. (b) A $2\times1$ rectangle, $\Delta=3$. The line segments trace the boundary of the convex hull. The network wiring can be chosen independently.}{2}
+
+\subsection{Terminal placement and growth of the wiring cost}
+
+\result{Theorem~2}{Wiring cost of sharing frequencies} Under the hypotheses of Theorem~1, fix the number of intervals $n$ and the terminal placement. For every sufficiently small fixed tolerance $\varepsilon >0$, there exist constants $c_{1},c_{2}>0$ independent of $T$ and $E$ such that, for all sufficiently large $T$ and every $E$ satisfying \eqref{eq:4},
+\begin{equation}
+  c_{1}T\le \mathcal{B}_{\varepsilon}\left(T,E\right)\le c_{2}T.
+  \tag{12}\label{eq:12}
+\end{equation}
+
+For any terminal placement and any integer $J\ge 1$, $W_{\varepsilon}\left(T,E;J\right)\ge \Delta \left[\log_{2}\left(T/J\right)\right]_{+}-O_{\varepsilon}\left(1\right)$. If all terminals lie on the boundary of their convex hull, including the collinear case, a matching upper bound holds, giving
+\begin{equation}
+  W_{\varepsilon}\left(T,E;J\right)=\Delta \left[\log_{2}\left(T/J\right)\right]_{+}+O_{\varepsilon}\left(1\right),\qquad \left[x\right]_{+}=\max \left(x,0\right).
+  \tag{13}\label{eq:13}
+\end{equation}
+
+The remainder terms are uniform in $T$, $E$ and $J$. See Appendix~C for the proof.
+
+To prove Theorem~2, we first convert the lower bound on the approximation error in \eqref{eq:6} into a lower bound on the wiring cost. From the joint response, we extract the components with matching frequencies across the intervals and use the standard diagonal tensor $\mathsf{D}_{N}$ to represent their shared frequency index. Its entries are one when all indices coincide and zero otherwise (\citework{Christandl2023}{Christandl et al., 2023}). By Lemma~3 in Appendix~C.1, we can choose one linear map at each terminal so that, for every approximation within tolerance, the absolute correlation $\gamma$ between its image under these maps and the diagonal tensor has a common positive lower bound. The absolute correlation is the absolute value of the inner product divided by the product of the two norms. Since the number $N$ of possible index values is of the same order as $T$, the estimate for spectral functionals in \eqref{eq:C8} (\citework{OpenAI2026b}{OpenAI, 2026b}) gives the lower bounds on the exponential sum and the maximum cost per term. Representing each term of a truncated Fourier series by a network term gives the upper bound in \eqref{eq:12}. When all terminals lie on the hull boundary, a ring network along that boundary yields the upper bound in \eqref{eq:13}. This last bound can fail in the presence of interior terminals. For example, for the nine terminals on a square grid in Appendix~C.6 and $J=1$, the logarithmic coefficient in the lower bound is $9/2$, strictly greater than the hull semiperimeter of $4$.
+
+Thus, for terminals on the hull boundary and a fixed cap on the number of terms, the leading term of the optimal cost per term is $\Delta \log_{2}T$. How does this change if the cap grows with the observation time? For the two placements in Figure~\ref{fig:2}, set $J=\lfloor T^{\beta}\rfloor$ with $\beta \ge 0$. Substitution into the logarithmic term $\Delta \left[\log_{2}\left(T/J\right)\right]_{+}$ in \eqref{eq:13} gives the curves in Figure~\ref{fig:3}. As $\beta$ increases from $0$ to $1$, the coefficient of the leading logarithmic term in $W_{\varepsilon}$ decreases linearly from $\Delta$ to zero. For $\beta \ge 1$, the optimal cost per term stays bounded, while the optimal value $\mathcal{B}_{\varepsilon}$ of the sum in \eqref{eq:11} still grows linearly with $T$.
+
+\paperfigure{fig3_cost}{Dependence of the optimal cost per term on the number of network terms. Equation \eqref{eq:13} gives the limiting coefficient $W_{\varepsilon}/\log_{2}T\to \Delta \left[1-\beta \right]_{+}$. At $\beta=1/2$, the coefficients for the triangle and rectangle are $3/4$ and $3/2$, respectively.}{3}
+
+\subsection{Low-rank approximation errors for long-term ephemerides}
+
+How accurately can a fixed number of shared time curves approximate long-term ephemerides? The theory of finite-rank approximation of integral kernels (\citework{Schmidt1907}{Schmidt, 1907}) allows us to quantify how much each component contributes to the mean-square error through its singular value. For the joint response $B_{t}$ and a time function $b\in L^{2}\left(\left[0,T\right],dt\right)$, define the integral operator $\mathcal{K}_{T}$ by
+\begin{equation}
+  \mathcal{K}_{T}b=\int_{0}^{T} b\left(t\right)B_{t}\,dt,\qquad \mathcal{K}_{T}:L^{2}\left(\left[0,T\right],dt\right)\to L^{2}\left(E,dz/|E|\right).
+  \tag{14}\label{eq:14}
+\end{equation}
+
+\result{Corollary~2}{A linear lower bound on the singular value count} There exist $\alpha_{0},\sigma_{*}>0$ such that, on every sufficiently long observation window satisfying the hypotheses of Theorem~1, $\mathcal{K}_{T}$ has at least $\lfloor \alpha_{0}T\rfloor$ singular values greater than or equal to $\sigma_{*}$. See Appendix~B.6 for the proof.
+
+Write the singular values of $\mathcal{K}_{T}$ as $\sigma_{1}\ge \sigma_{2}\ge \cdots$. By Schmidt's approximation theorem, retaining the first $r$ components minimizes the time integral of the squared error. The minimum equals the sum of the squares of the discarded singular values, so $\sum_{j>r} \sigma_{j}^{2}=TD_{r,2}^{2}$. By Corollary~2, the number of singular values at or above some fixed positive threshold grows at least linearly with observation time. Applying this result to discrete ephemerides requires care in sampling the initial states. If we sample $X,Y$ on an equally weighted product grid with $n_{X},n_{Y}$ points in the respective groups, the doubly centered residual matrices span a space of dimension at most $\left(n_{X}-1\right)\left(n_{Y}-1\right)$ (Appendix~E.2). This bound depends only on the sample counts. Consequently, the temporal rank measured on a fixed grid can saturate even when the rank of the continuous family grows linearly in time.
+
+For long-term ephemerides, we must also control the worst-time error. If a fixed initial set $E$ satisfies \eqref{eq:4} for every $T>0$, then $D_{r,\infty}\left(T,E\right)$ is bounded and nondecreasing in $T$ and nonincreasing in $r$. Together with \eqref{eq:6}, this gives
+\begin{equation}
+  \lim_{T\to \infty}\lim_{r\to \infty}D_{r,\infty}\left(T,E\right)=0,\qquad \lim_{r\to \infty}\lim_{T\to \infty}D_{r,\infty}\left(T,E\right)\ge \sqrt{a}.
+  \tag{15}\label{eq:15}
+\end{equation}
+
+Equation \eqref{eq:15} shows how the order of the limits affects the attainable accuracy. On any finite observation window, increasing the number of shared time curves can make the worst-time error arbitrarily small. If we first fix the number $r$ of curves and then let the observation time tend to infinity, the limiting worst-time error is at least $\sqrt{a}$. This lower bound is independent of $r$.

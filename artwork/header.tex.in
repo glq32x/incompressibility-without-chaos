@@ -1,0 +1,25 @@
+% Copyright 2026 Liqun Gao
+% SPDX-License-Identifier: CC-BY-NC-4.0
+% https://creativecommons.org/licenses/by-nc/4.0/
+% Vector artwork, coordinates in pt. Compile with XeLaTeX.
+\documentclass{article}
+\usepackage{amsmath,amssymb,lmodern,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{172F41}
+\definecolor{muted}{HTML}{486070}
+\definecolor{grid}{HTML}{CCD9DF}
+\definecolor{ocean}{HTML}{006C89}
+\definecolor{rust}{HTML}{BE4B20}
+\definecolor{pale}{HTML}{E7F3F6}
+\definecolor{warm}{HTML}{F9EBE2}
+\definecolor{sun}{HTML}{D98B26}
+\tikzset{every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\sffamily\fontsize{9.5}{11}\selectfont},
+head/.style={font=\sffamily\fontsize{11}{12}\bfseries\selectfont,anchor=west},
+small/.style={font=\sffamily\fontsize{8.5}{10}\selectfont},
+axis/.style={draw=muted,line width=.6pt},guide/.style={draw=grid,line width=.45pt},
+one/.style={draw=ocean,line width=1.4pt},two/.style={draw=rust,line width=1.35pt,dash pattern=on 4pt off 2.6pt},
+arr/.style={-{Stealth[length=5pt,width=4pt]}},st/.style={-{Stealth[length=4pt,width=3.5pt]}}}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\begin{document}
+\setbox0=\hbox{\begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (510,-HEIGHT);

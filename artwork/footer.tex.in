@@ -1,0 +1,5 @@
+\end{tikzpicture}}
+\hoffset=-1in\voffset=-1in
+\shipout\hbox{\special{papersize=510pt,HEIGHTpt}\box0}
+\end{document}
+

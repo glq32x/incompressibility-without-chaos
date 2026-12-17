@@ -1,0 +1,55 @@
+% Copyright 2026 Liqun Gao
+% SPDX-License-Identifier: CC-BY-NC-4.0
+% Standalone figure plates, compiled from the prebuilt vector PDFs.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,fontspec,graphicx,xcolor}
+\definecolor{ink}{HTML}{172F41}
+\definecolor{sea}{HTML}{005D70}
+\definecolor{muted}{HTML}{486070}
+\definecolor{rulecolor}{HTML}{B2C5CC}
+\setlength{\textwidth}{468pt}
+\setlength{\textheight}{747pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\topmargin}{-55pt}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{empty}
+\newcommand{\plate}[1]{%
+{\sffamily\small\color{muted}Liqun Gao\enspace\textperiodcentered\enspace CC BY-NC 4.0\hfill Incompressibility without chaos\hfill \thepage\,/\,3\par}
+\vspace{4pt}{\color{rulecolor}\hrule height .6pt}\vspace{15pt}
+{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #1\par}\vspace{20pt}}
+\newcommand{\art}[4]{%
+{\sffamily\bfseries\large\color{sea}Figure #1.\enspace\color{ink}#2\par}\vspace{11pt}
+\includegraphics[width=\linewidth]{figures/#3.pdf}\par\vspace{7pt}
+{\color{ink}\raggedright #4\par}}
+\newcommand{\splitplate}{\vspace{23pt}{\color{rulecolor}\hrule height .4pt}\vspace{22pt}}
+\begin{document}
+\special{pdf:docinfo << /Title (Incompressibility without chaos: temporal rank and information-sharing cost in bounded quasiperiodic orbit families - Figures) /Subject (An application to families of quasiperiodic orbits in the full spatial Newtonian three-body problem) /Author (Liqun Gao) >>}
+\plate{Orbital scale and the tidal response}
+\art{1}{Phase drift, tidal coupling and fixed-rank error}{fig1_mechanism}{%
+(a) Circular orbits of radii $a$ and $1.12a$ start at the same phase. After $1.5$ periods of the smaller orbit, the phase difference is about $84^\circ$.
+(b) The arrows show the accelerations due to $m_3$ on a common scale. Their difference is the tidal contribution to the relative acceleration.
+(c) For the cosine family in Appendix~F.2, the best two shared time curves are chosen anew for each window. The root-mean-square error rises from $0.12$ at $T=1$ to $0.63$ at $T=8$.}
+\splitplate
+\art{F1}{The radial component of the solar tide}{figF1_radial_tide}{%
+(a) The vector $q$ points from the Earth to the Moon. The vector $R$ points from the Sun to the Earth--Moon barycenter. Distances and masses are not to scale.
+(b) Let $\psi$ be the angle between $q$ and $R$. To leading order, the radial tidal acceleration is proportional to $3\cos^2\psi-1$ and changes sign at approximately $54.7^\circ$ and $125.3^\circ$.}
+\newpage
+\plate{The geometry of frequency sharing}
+\art{2}{Terminal positions and the convex hull}{fig2_terminals}{%
+The terminals carry the initial state $z$ and the duration parameters $s_i$ for the observation intervals. The segments mark the convex hull boundary. The network wiring can be chosen independently. For the unit equilateral triangle and the $2\times1$ rectangle, the half-perimeter $\Delta$ equals $3/2$ and $3$, respectively.}
+\splitplate
+\art{3}{How the number of terms affects the cost per term}{fig3_cost}{%
+For a cap of $J=\lfloor T^\beta\rfloor$ terms with $\beta\ge 0$, the coefficient of $\log_2 T$ in the optimal cost per term is $\Delta\max(1-\beta,0)$. When $\beta=1/2$, the coefficient is $3/4$ for the triangle and $3/2$ for the rectangle. For $\beta\ge1$, the optimal cost per term remains bounded.}
+\newpage
+\plate{Phase accumulation in two regular systems}
+\art{F2}{The cosine family}{figF2_cosines}{%
+(a) The observable $F_t(x,y)=\cos(2\pi t(x+y))$ is shown for frequencies $1$ and $1.05$, which differ by 5\%. The signals are in antiphase after ten time units.
+(b) At positive integer times $n$, the snapshots depend on $x+y$ through its fractional part $s$. The snapshots at $n=1$ and $n=4$ are orthogonal on $[0,1]$.}
+\splitplate
+\art{F3}{Initial variables and the period of a quartic oscillator}{figF3_quartic}{%
+(a) The orthogonal change to $(u,v)$ and the corresponding momenta decouples the two oscillators. For the observable $x$, the temporal rank is zero in the $(u,v)$ grouping. In the $(x,y)$ grouping, it grows linearly with the observation time for sufficiently small fixed tolerances.
+(b) The period $P_A=P_1/A$ decreases as the amplitude $A$ increases.}
+\end{document}

@@ -1,0 +1,153 @@
+\section{Proof of the temporal rank theorem}
+
+\subsection{Two time origins and persistent observable increments}
+
+To prove the lower bound in \eqref{eq:6} under assumptions \eqref{eq:3}--\eqref{eq:5}, we compare the initial states of the same family of orbits at two time origins. We first choose a subset $S\subset E$ whose image under a short time shift also lies in $E$. We then estimate how much of the same observable increment additive predictors can capture at both time origins.
+
+By \eqref{eq:5}, we can choose $\kappa >0$ so that the compact set $\Omega=\{z\in \mathcal{C}:|\det V_{xy}|\ge \kappa \}$ satisfies $|\mathcal{C}|-|\Omega |<v_{*}/4$. Choose an integer $N$ such that $N+1\ge 4|\mathcal{C}|/v_{*}$ and set $\eta=v_{*}^{2}/\left(4|\mathcal{C}|\right)$. Next, choose $\delta >0$ so that the subset of $\mathcal{C}$ on which $|Lf|<2\delta$ has volume less than $\eta /4$. The first-order expansion along the flow, uniform on $\mathcal{C}$, then gives a constant $\tau_{0}>0$ such that, for all $0<h\le \tau_{0}$,
+\begin{equation}
+  |f\left(\Phi^{h}z\right)-f\left(z\right)|\ge h\delta \qquad \left(z\in \mathcal{C},\;|Lf\left(z\right)|\ge 2\delta \right).
+  \tag{B1}\label{eq:B1}
+\end{equation}
+
+To choose the separation between the two time origins, fix any $0<\tau \le \tau_{0}$ and $T\ge 2\tau$. Write $E'=E\cap \Omega$ and $m'=|E'|\ge 3v_{*}/4$. By \eqref{eq:4}, the sets $E_{i}=\Phi^{i\tau /N}E'$, $0\le i\le N$, all lie in $\mathcal{C}$. Each has volume $m'$ because the Hamiltonian flow preserves volume. Apply the Cauchy--Schwarz inequality to the sum $\sum_{i} \mathbf{1}_{E_{i}}$ of their indicator functions on $\mathcal{C}$. Expanding the square and subtracting the diagonal terms gives a pair $i<j$ such that
+\begin{equation}
+  |E_{i}\cap E_{j}|\ge \frac{\left(N+1\right)\left(m'\right)^{2}/|\mathcal{C}|-m'}{N}\ge \eta.
+  \tag{B2}\label{eq:B2}
+\end{equation}
+
+For the indices $i<j$ in \eqref{eq:B2}, set $S_{0}=\Phi^{-j\tau /N}\left(E_{i}\cap E_{j}\right)$ and $h=\left(j-i\right)\tau /N$. Then $S_{0},\Phi^{h}S_{0}\subset E'$ and $|S_{0}|\ge \eta$. Let $S\subset S_{0}$ be measurable with $|S|\ge \eta /2$, and set $H_{S}=L^{2}\left(S,dz\right)$ and $I_{T}=\left[0,T-2h\right]$. For every $s\in I_{T}$, volume preservation implies that the points in $\Phi^{s+h}S$ satisfying the condition in \eqref{eq:B1} occupy a volume of at least $\eta /4$. Hence the observable increment $\xi_{s}$ satisfies
+\begin{equation}
+  \xi_{s}=\left(F_{s+2h}-F_{s+h}\right)|_{S},\qquad \Vert \xi_{s}\Vert_{H_{S}}^{2}\ge m_{0}\quad \left(s\in I_{T}\right).
+  \tag{B3}\label{eq:B3}
+\end{equation}
+
+Here $h_{*}=\tau /N\le h\le \tau$ and $m_{0}=\eta h_{*}^{2}\delta^{2}/4$. Once we choose $N,\eta,\delta$ and fix a sufficiently small $\tau$, both $h_{*}$ and $m_{0}$ are independent of $T,E$.
+
+On $S$, we can describe each orbit by its initial coordinates $\left(X,Y\right)$ or by the time-shifted coordinates $\left(X_{h},Y_{h}\right)=\Phi^{h}z$. To compare one-sided predictions at the two time origins, we proceed as in \eqref{eq:A1}. Let $U_{0}$ and $U_{h}$ be the closures in $H_{S}$ of the sums of square-integrable one-sided functions in the original and shifted coordinates, respectively. Let $P$ and $Q$ be the orthogonal projections onto these spaces.
+
+\result{Lemma~1}{Product of projections onto additive subspaces} There is a constant $D_{0}$, independent of $T$ and $E$, such that we can choose $S$ and $h$ satisfying \eqref{eq:B3} with
+\begin{equation}
+  \Vert PQ\Vert_{\mathrm{HS}}^{2}\le D_{0}.
+  \tag{B4}\label{eq:B4}
+\end{equation}
+
+Here $\Vert \cdot \Vert_{\mathrm{HS}}$ denotes the Hilbert--Schmidt norm. Although the product satisfies this uniform bound, the projections $P,Q$ may each have infinite rank.
+
+\subsection{Mixed derivatives of the short-time flow}
+
+To prove Lemma~1, we first examine how a short time shift affects the two groups of coordinates. Write $\rho_{1}=X,\rho_{2}=Y,\rho_{3}=X_{h},\rho_{4}=Y_{h}$ for the four coordinate maps, each taking values in $\mathbb{R}^{2d}$. Of the six pairs of maps, only $\left(X,X_{h}\right)$ and $\left(Y,Y_{h}\right)$ are singular at $h=0$. To study their invertibility after a short time shift, set $K=-V_{xy}$. Differentiating the equations $\dot{\pi}_{x}=-\partial_{x}V$ and $\dot{x}=M_{x}^{-1}\pi_{x}$ with respect to $Y=\left(y,\pi_{y}\right)$ gives, uniformly on $\Omega$,
+\begin{equation}
+  D_{Y}X_{h}=\left(\begin{matrix}\frac{h^{2}}{2}M_{x}^{-1}K+O\left(h^{3}\right) & \frac{h^{3}}{6}M_{x}^{-1}KM_{y}^{-1}+O\left(h^{4}\right) \\ hK+O\left(h^{2}\right) & \frac{h^{2}}{2}KM_{y}^{-1}+O\left(h^{3}\right)\end{matrix}\right).
+  \tag{B5}\label{eq:B5}
+\end{equation}
+
+In \eqref{eq:B5}, factor $h^{2}$ out of the first block row and $h$ out of the second. Then factor $h$ out of the second block column. From the constant term of the remaining matrix, factor out $\operatorname{diag}(M_{x}^{-1}K,K)$ on the left and $\operatorname{diag}(I_{d},M_{y}^{-1})$ on the right. Here $I_{d}$ is the identity matrix of order $d$. The middle factor has determinant $\left(1/4-1/6\right)^{d}$, so
+\begin{equation}
+  \det D_{Y}X_{h}=\frac{h^{4d}\left(\det K\right)^{2}}{12^{d}\det M_{x}\det M_{y}}+O\left(h^{4d+1}\right).
+  \tag{B6}\label{eq:B6}
+\end{equation}
+
+Interchanging the coordinate groups and replacing $K$ by $K^{\top}$ shows that $\det D_{X}Y_{h}$ has the same leading term as in \eqref{eq:B6}. Since $|\det K|\ge \kappa$ and the other four pairs are invertible at $h=0$, we can fix $0<\tau \le \tau_{0}$ such that all six maps $\left(\rho_{i},\rho_{j}\right)$ ($1\le i<j\le 4$) are locally invertible on $\Omega$ for every $0<h\le \tau$. For the finitely many shifts $h=\ell\tau/N$ with $\ell=1,\ldots,N$, compactness gives a finite cover of $\Omega$ by neighborhoods on which the maps are injective and the inverse Jacobian determinants are uniformly bounded. Consequently, for every measurable $S\subset S_{0}$ and every $i\ne j$, the pushforward of $dz|_{S}$ under $\left(\rho_{i},\rho_{j}\right)$ has a joint density $p_{ij}$. A single constant $H_{*}$ bounds these densities from above for all such $S$, $i$, $j$ and $h$.
+
+\subsection{Marginal densities and the product of projections}
+
+We now choose $S$ so that each marginal density is bounded away from zero wherever it is positive, up to a null set. Let $p_{i}$ be the density of the pushforward of $dz|_{S}$ under $\rho_{i}$. For each $i$, choose a bounded box $D_{i}$ containing $\rho_{i}\left(\Omega \right)$ for every admissible shift $h$. Choose $\beta >0$ such that $\beta \sum_{i} |D_{i}|<\eta /2$. Starting with $S_{0}$, cycle through the four coordinate maps. When processing $\rho_{i}$, remove every point $z$ for which the current marginal density evaluated at $\rho_{i}(z)$ is below $\beta$. For each coordinate, a given value is removed at most once, so the total volume removed for coordinate $i$ is at most $\beta \left\lvert D_{i}\right\rvert$. The intersection $S$ of the resulting decreasing sequence of sets therefore has volume at least $\eta /2$. By continuity of measure from above, the successive marginal densities decrease almost everywhere to $p_{i}$. If the limit at a coordinate value lay in $\left(0,\beta \right)$, all points with that value would be removed after finitely many steps, contradicting the positivity of the limit. Thus $p_{i}\ge\beta$ almost everywhere on $\{p_{i}>0\}$.
+
+The rule $J_{i}u=u\circ \rho_{i}$ defines an isometric embedding $J_{i}:L^{2}\left(p_{i}\,dx\right)\to H_{S}$. For $i\ne j$, the integral kernel of $J_{i}^{*}J_{j}$ with respect to $p_{j}\left(y\right)\,dy$ on the set $p_{i}\left(x\right)p_{j}\left(y\right)>0$ is $p_{ij}\left(x,y\right)/\left(p_{i}\left(x\right)p_{j}\left(y\right)\right)$. Hence
+\begin{equation}
+  \Vert J_{i}^{*}J_{j}\Vert_{\mathrm{HS}}^{2}=\int_{p_{i}p_{j}>0} \frac{p_{ij}\left(x,y\right)^{2}}{p_{i}\left(x\right)p_{j}\left(y\right)}\,dx\,dy\le H_{*}|\mathcal{C}|/\beta^{2}.
+  \tag{B7}\label{eq:B7}
+\end{equation}
+
+To apply this estimate to the product of projections, let $A_{0}=\left(J_{1},J_{2}\right)$ and $A_{h}=\left(J_{3},J_{4}\right)$ be the addition operators from the respective direct sums into $H_{S}$. The closures of their ranges are $U_{0},U_{h}$, respectively, and both operator norms are at most $\sqrt{2}$. In the rest of this proof, $I$ denotes the identity operator on the relevant space. Equation \eqref{eq:B7} gives uniform bounds on the Hilbert--Schmidt norms of $I-A_{0}^{*}A_{0}$, $I-A_{h}^{*}A_{h}$ and $A_{0}^{*}A_{h}$. In the polar decomposition $A_{0}=Z|A_{0}|$, the partial isometry $Z$ satisfies $ZZ^{*}=P$. Thus $P-A_{0}A_{0}^{*}=Z\left(I-A_{0}^{*}A_{0}\right)Z^{*}$, and $Q$ has an analogous representation. Substituting these representations into the identity
+\begin{equation*}
+  PQ=\left(P-A_{0}A_{0}^{*}\right)Q+A_{0}A_{0}^{*}\left(Q-A_{h}A_{h}^{*}\right)+A_{0}\left(A_{0}^{*}A_{h}\right)A_{h}^{*}
+\end{equation*}
+and applying the ideal property of the Hilbert--Schmidt norm yields \eqref{eq:B4}. This proves Lemma~1.
+
+\subsection{Scale averaging and time differencing}
+
+\result{Lemma~2}{Directional bound for observable increments} For the increments $\xi_{s}$ in \eqref{eq:B3}, there is a constant $L_{0}$, independent of $T$ and $E$, such that for every $w\in H_{S}$,
+\begin{equation}
+  \int_{I_{T}} {|\langle \xi_{s},w\rangle |}^{2}\,ds\le L_{0}\Vert w\Vert_{H_{S}}^{2}.
+  \tag{B8}\label{eq:B8}
+\end{equation}
+
+To estimate the projection of the increments onto a fixed direction, we use the scaling conjugacy from Section~2.2. The condition $k\ne 2$ ensures that the rate of evolution $\alpha$ is strictly monotone in $\lambda$. For $\alpha \in I=\left[1/2,1\right]$, we have $\lambda \left(\alpha \right)=\alpha^{2/\left(k-2\right)}$. The scaling $S_{\lambda}$ has Jacobian determinant $\lambda^{d\left(k+2\right)}$. Set $J_{*}=\max_{\alpha \in I}\lambda \left(\alpha \right)^{d\left(k+2\right)}$. To use the same flow at every scale, choose a smooth cutoff $\chi$ with compact support in $\mathcal{D}$ that equals one on a neighborhood of the compact set $\mathcal{K}=\bigcup_{\alpha \in I}S_{\lambda \left(\alpha \right)}^{-1}\mathcal{C}$. Extend the truncated Hamiltonian $\chi \mathcal{H}$ by zero to the whole phase space. The resulting flow $\tilde{\Phi}^{t}$ is complete and preserves volume. Thus the operators defined by $\mathcal{U}_{t}g=g\circ \tilde{\Phi}^{t}$ form a strongly continuous unitary group on the complex Hilbert space $L^{2}\left(\mathbb{R}^{4d}\right)$ (\citework{Koopman1931}{Koopman, 1931}). Strong continuity follows from the density of smooth compactly supported functions.
+
+Given $b\in L^{2}\left(I_{T}\right)$, set $g_{\alpha}\left(y\right)=\chi \left(y\right)f\left(S_{\lambda \left(\alpha \right)}y\right)$ and extend it by zero outside $\mathcal{D}$. Here $y$ denotes a point in the full phase space. For $g\in L^{2}\left(\mathbb{R}^{4d}\right)$, define the operator $A_{\alpha}$ by
+\begin{equation}
+  A_{\alpha}g=\int_{I_{T}} b\left(s\right)\left(\mathcal{U}_{\alpha \left(s+2h\right)}-\mathcal{U}_{\alpha \left(s+h\right)}\right)g\,ds.
+  \tag{B9}\label{eq:B9}
+\end{equation}
+
+To compare the observable increments before and after scaling, write $\lambda=\lambda \left(\alpha \right)$. For $z\in S$, evaluate $A_{\alpha}g_{\alpha}$ in \eqref{eq:B9} at $y=S_{\lambda}^{-1}z$. For $0\le u\le \alpha T$, the conjugate trajectory remains in $\mathcal{K}$, and $\chi$ equals one on a neighborhood of $\mathcal{K}$. Uniqueness of solutions therefore gives $\tilde{\Phi}^{u}y=S_{\lambda}^{-1}\Phi^{u/\alpha}z\in \mathcal{K}$. Changing variables from $z$ to $y$ in the squared $H_{S}$ norm now gives
+\begin{equation}
+  {\Vert \int_{I_{T}} b\left(s\right)\xi_{s}\,ds\Vert}_{H_{S}}^{2}=\lambda^{d\left(k+2\right)}\int_{S_{\lambda}^{-1}S} {|A_{\alpha}g_{\alpha}|}^{2}dy\le J_{*}\Vert A_{\alpha}g_{\alpha}\Vert_{2}^{2}.
+  \tag{B10}\label{eq:B10}
+\end{equation}
+
+The left-hand side of \eqref{eq:B10} is independent of $\alpha$, so we can average the right-hand side over scales. Because all scales use the same truncated flow $\tilde{\Phi}^{t}$ on the whole phase space, the inclusion $S_{\lambda}^{-1}S\subset E$ is unnecessary.
+
+To estimate the scale average, first fix a function $g$ independent of $\alpha$. Extend $b$ by zero to the real line and write $\hat{b}\left(r\right)=\int b\left(s\right)e^{irs}ds$. We use the phase convention $e^{it\omega}$, $\omega \in \mathbb{R}$, in the spectral representation of the unitary group (\citework{Stone1932}{Stone, 1932}). The spectral measure $\mu_{g}$ associated with $g$ has total mass $\Vert g\Vert_{2}^{2}$ and satisfies
+\begin{equation}
+  \Vert A_{\alpha}g\Vert_{2}^{2}=\int_{\mathbb{R}} {|e^{ih\alpha \omega}-1|}^{2}{|\hat{b}\left(\alpha \omega \right)|}^{2}\,d\mu_{g}\left(\omega \right).
+  \tag{B11}\label{eq:B11}
+\end{equation}
+
+For $\omega \ne 0$, set $r=\alpha \omega$. The estimate $\left\lvert e^{ih\alpha \omega}-1\right\rvert \le \min \left(2,h\left\lvert \omega \right\rvert \right)$ and the Plancherel identity give
+\begin{equation}
+  \int_{I} {|e^{ih\alpha \omega}-1|}^{2}{|\hat{b}\left(\alpha \omega \right)|}^{2}d\alpha \le \frac{2\pi \min \left(4,h^{2}\omega^{2}\right)}{|\omega |}\Vert b\Vert_{2}^{2}\le 4\pi h\Vert b\Vert_{2}^{2}.
+  \tag{B12}\label{eq:B12}
+\end{equation}
+
+When $\omega=0$, the integrand vanishes. Thus the final bound in \eqref{eq:B12} holds for every $\omega$. Integrating this bound against $\mu_{g}$ and using \eqref{eq:B11} gives $\Vert A_{\alpha}g\Vert_{L^{2}\left(I;L^{2}\right)}\le \sqrt{4\pi h}\Vert b\Vert_{2}\Vert g\Vert_{2}$. We now allow the function to vary with scale. Since $f\in C^{1}$ and the cutoff has compact support, the map $\alpha\mapsto g_{\alpha}$ is continuously differentiable as an $L^{2}$-valued function. We may therefore write
+\begin{equation*}
+  g_{\alpha}=g_{1/2}+\int_{I} \mathbf{1}_{\{u\le \alpha \}}\partial_{u}g_{u}\,du,\qquad R_{*}=\Vert g_{1/2}\Vert_{2}+\int_{I} \Vert \partial_{u}g_{u}\Vert_{2}du<\infty.
+\end{equation*}
+
+Apply the preceding estimate to $g_{1/2}$ and, for each fixed $u$, to $\partial_{u}g_{u}$. Minkowski's integral inequality then gives $\Vert A_{\alpha}g_{\alpha}\Vert_{L^{2}\left(I;L^{2}\right)}\le \sqrt{4\pi h}\Vert b\Vert_{2}R_{*}$. Averaging \eqref{eq:B10} over $I$ and using $|I|=1/2$ and $h\le \tau$ bounds the left-hand side by $8\pi J_{*}\tau R_{*}^{2}\Vert b\Vert_{2}^{2}$. Finally, taking the adjoint of the operator $b\mapsto \int_{I_{T}} b\left(s\right)\xi_{s}\,ds$ gives \eqref{eq:B8} with $L_{0}=8\pi J_{*}\tau R_{*}^{2}$.
+
+\subsection{Errors in additive prediction and finite-dimensional approximation}
+
+In this subsection, $I$ denotes the identity operator on $H_{S}$. Unless otherwise stated, vector norms are those of $H_{S}$. To extend the directional estimate in Lemma~2 to projections, consider any Hilbert--Schmidt operator $D:H_{S}\to H_{S}$. Apply \eqref{eq:B8} to the images of an orthonormal basis under $D^{*}$ and sum to obtain
+\begin{equation}
+  \int_{I_{T}} \Vert D\xi_{s}\Vert^{2}\,ds\le L_{0}\Vert D\Vert_{\mathrm{HS}}^{2}.
+  \tag{B13}\label{eq:B13}
+\end{equation}
+
+To compare the observable increments at the two time origins, define the restriction operators $R_{0},R_{h}:H_{E}\to H_{S}$ by $R_{0}g=g|_{S}$ and $R_{h}g=\left(g\circ \Phi^{h}\right)|_{S}$. For $0\le t\le T-h$, write $\Delta_{h}F_{t}=F_{t+h}-F_{t}$ for the forward difference. For $B_{t}$, define $\Delta_{h}B_{t}$ analogously. Since $S,\Phi^{h}S\subset E$ and the flow preserves volume, both restriction operators are contractions. They map $\mathcal{A}_{E}$ into $U_{0},U_{h}$, respectively. The flow property gives $\xi_{s}=R_{0}\Delta_{h}F_{s+h}=R_{h}\Delta_{h}F_{s}$, from which we obtain
+\begin{equation}
+  \left(I-P\right)\xi_{s}=\left(I-P\right)R_{0}\Delta_{h}B_{s+h},\qquad \left(I-Q\right)\xi_{s}=\left(I-Q\right)R_{h}\Delta_{h}B_{s}.
+  \tag{B14}\label{eq:B14}
+\end{equation}
+
+For the finite-dimensional approximation, let $W\subset H_{E}$ be any subspace with $\dim W\le r$. With $q_{W}$ as in \eqref{eq:A3}, set $\mathcal{E}_{W}=\int_{0}^{T} q_{W}\left(t\right)^{2}dt$. By \eqref{eq:B14}, the distance from $\left(I-P\right)\xi_{s}$ to $W_{0}=\left(I-P\right)R_{0}W$ is at most $q_{W}\left(s+2h\right)+q_{W}\left(s+h\right)$. Since $W_{0}\subset U_{0}^{\perp}$, we have $P_{W_{0}}\left(I-P\right)\xi_{s}=P_{W_{0}}\xi_{s}$. Substituting $\Vert P_{W_{0}}\Vert_{\mathrm{HS}}^{2}=\dim W_{0}\le r$ into \eqref{eq:B13} and integrating the squared distance bound gives
+\begin{equation}
+  \int_{I_{T}} \Vert \left(I-P\right)\xi_{s}\Vert^{2}ds\le L_{0}r+4\mathcal{E}_{W}.
+  \tag{B15}\label{eq:B15}
+\end{equation}
+
+Replacing $P,R_{0}$ by $Q,R_{h}$ gives the distance bound $q_{W}\left(s+h\right)+q_{W}\left(s\right)$ and leaves the right-hand side of \eqref{eq:B15} unchanged. Combine these two estimates using the identity $I=\left(I-P\right)+P\left(I-Q\right)+PQ$, the Cauchy--Schwarz inequality for three terms, and \eqref{eq:B3}, \eqref{eq:B4} and \eqref{eq:B13}. This gives
+\begin{equation}
+  m_{0}\left(T-2\tau \right)\le \int_{I_{T}} \Vert \xi_{s}\Vert^{2}ds\le 6L_{0}r+24\mathcal{E}_{W}+3L_{0}D_{0}.
+  \tag{B16}\label{eq:B16}
+\end{equation}
+
+Take the infimum in \eqref{eq:B16} over $\dim W\le r$. By \eqref{eq:A3}, $\inf_{\dim W\le r}\mathcal{E}_{W}=T\left\lvert E\right\rvert D_{r,2}^{2}$. Using $|E|\le V_{\mathcal{C}}=|\mathcal{C}|$ and $D_{r,2}^{2}\ge 0$ gives the lower bound in \eqref{eq:6}, with
+\begin{equation*}
+  \left(a,b,c\right)=\frac{1}{24V_{\mathcal{C}}}\left(m_{0},6L_{0},2m_{0}\tau+3L_{0}D_{0}\right).
+\end{equation*}
+
+If $T<2\tau$, the lower bound is nonpositive and follows immediately from the nonnegativity of the squared error. For the upper bound, suppose $r\ge 1$. Divide the observation window into $r$ equal subintervals and let $W$ be the span of the joint responses $B_{t}$ at their midpoints. The estimate $\Vert B_{t}-B_{s}\Vert_{H_{E}}\le M\sqrt{|E|}|t-s|$ gives the upper bound in \eqref{eq:6}. Finally, $D_{r,2}\le D_{r,\infty}$ and the definition of temporal rank $R_{p}$ yield \eqref{eq:7}. This proves Theorem~1.
+
+\subsection{Counting singular values}
+
+To prove Corollary~2, we first express the minimum mean-square error in terms of the tail sum of squared singular values. Denote the singular values of $\mathcal{K}_{T}$ in \eqref{eq:14} by $\sigma_{1}\ge \sigma_{2}\ge \cdots \ge 0$. Equip the target space with the measure $dz/\left\lvert E\right\rvert$. Orthogonal projection onto the span of $r$ orthonormal eigenvectors of $\mathcal{K}_{T}\mathcal{K}_{T}^{*}$ corresponding to its $r$ largest eigenvalues minimizes the mean-square error (\citework{Carere2026}{Carere and Lie, 2026}, Proposition A.7 of the preprint). Equation \eqref{eq:A3} then gives $\sum_{j>r} \sigma_{j}^{2}=TD_{r,2}^{2}$. To compare tail sums at two truncation levels, choose $r_{0}=\lfloor aT/\left(4b\right)\rfloor$ and $r_{1}=\lceil KT\rceil$, where $K>\max \left(a/\left(4b\right),M/\sqrt{a}\right)$. By \eqref{eq:6}, for all sufficiently large $T$,
+\begin{equation}
+  \sum_{j>r_{0}} \sigma_{j}^{2}\ge aT/2,\qquad \sum_{j>r_{1}} \sigma_{j}^{2}\le aT/4,\qquad \sigma_{r_{0}+1}^{2}\ge \frac{aT}{4\left(r_{1}-r_{0}\right)}.
+  \tag{B17}\label{eq:B17}
+\end{equation}
+
+When $KT\ge 1$, we have $r_{1}-r_{0}\le 2KT$. Hence \eqref{eq:B17} allows us to take $\alpha_{0}=a/\left(4b\right)$ and $\sigma_{*}=\sqrt{a/\left(8K\right)}$ in Corollary~2. If we use $dt/T$ both in the integral defining $\mathcal{K}_{T}$ and in the $L^{2}$ norm on its domain, the threshold becomes $\sigma_{*}/\sqrt{T}$. With the original measure $dt$, the sum of squared singular values is at most $T\max_{\mathcal{C}}{|f|}^{2}$. The number of singular values at or above any fixed positive threshold is therefore $O\left(T\right)$, so the order of growth in Corollary~2 is sharp.

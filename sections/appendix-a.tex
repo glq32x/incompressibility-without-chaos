@@ -1,0 +1,39 @@
+\section{Joint response and observation error}
+
+\subsection{Definitions for arbitrary measurable sets of initial conditions}
+
+Let $E$ be a measurable set of initial conditions with $0<\left\lvert E\right\rvert <\infty$, and let $T>0$. In $H_{E}=L^{2}\left(E,dz\right)$, write $P_{W}$ for the orthogonal projection onto a closed subspace $W$. To remove the contributions explained by each group of initial conditions separately, let $\mathcal{A}_{E}$ be the closure of the space of sums of one-sided predictors. We define the joint response $B_{t}$ by
+\begin{equation}
+  \mathcal{A}_{E}=\overline{\{a\left(X\right)+b\left(Y\right):a\left(X\right),b\left(Y\right)\in H_{E}\}},\qquad B_{t}=P_{\mathcal{A}_{E}^{\perp}}F_{t}.
+  \tag{A1}\label{eq:A1}
+\end{equation}
+
+The weights $A_{j}\in H_{E}$ in \eqref{eq:1} are independent of time. The observable $F_{t}$ and the one-sided terms $u_{t}\left(X\right),v_{t}\left(Y\right)$ are strongly measurable functions of time with values in $H_{E}$, and the time curves $b_{j}$ are measurable. Thus, for $G_{t}=\sum_{j=1}^{r} A_{j}b_{j}\left(t\right)$, orthogonal decomposition gives
+\begin{equation}
+  \inf_{u,v}\Vert F_{t}-G_{t}-u\left(X\right)-v\left(Y\right)\Vert_{H_{E}}=\Vert B_{t}-P_{\mathcal{A}_{E}^{\perp}}G_{t}\Vert_{H_{E}}.
+  \tag{A2}\label{eq:A2}
+\end{equation}
+
+The infimum on the left of \eqref{eq:A2} is over $u\left(X\right),v\left(Y\right)\in H_{E}$. To choose the one-sided terms measurably in time, use the separability of $H_{E}$ to select a sequence of additive functions $u_{n}\left(X\right)+v_{n}\left(Y\right)$ dense in $\mathcal{A}_{E}$. Fix $\varepsilon '>0$. For each time $t$, let $n\left(t\right)$ be the first index for which the error is less than the right-hand side plus $\varepsilon '$. Since all candidate errors and the right-hand side are measurable, so is $n\left(t\right)$. Letting $\varepsilon '\downarrow 0$ justifies using the pointwise infimum in both the root mean square over time and the pointwise supremum.
+
+Projecting the weights $A_{j}$ onto $\mathcal{A}_{E}^{\perp}$ cannot increase the dimension of their span. Conversely, for any finite-dimensional subspace $W\subset H_{E}$, choose an orthonormal basis. Use the basis vectors as weights and the coordinates of $P_{W}B_{t}$ as time curves. After projection onto $\mathcal{A}_{E}^{\perp}$, the error is at most $\Vert B_{t}-P_{W}B_{t}\Vert_{H_{E}}$. Combining the two bounds and writing $q_{W}\left(t\right)=\operatorname{dist}_{H_{E}}\left(B_{t},W\right)$, we obtain the following equivalent form of \eqref{eq:2}.
+\begin{equation}
+  \begin{aligned}D_{r,2}^{2}&=\inf_{\dim W\le r}\frac{1}{T|E|}\int_{0}^{T} q_{W}\left(t\right)^{2}\,dt,\\  D_{r,\infty}^{2}&=\inf_{\dim W\le r}\frac{1}{|E|}\sup_{0\le t\le T}q_{W}\left(t\right)^{2}.\end{aligned}
+  \tag{A3}\label{eq:A3}
+\end{equation}
+
+\subsection{Short-time coefficients on product sets of initial conditions}
+
+Suppose the initial conditions form a product set $E=E_{X}\times E_{Y}$. Denote the uniform averages over $X$, over $Y$, and over both variables by $\mathbb{E}_{X},\mathbb{E}_{Y},\mathbb{E}_{X,Y}$, respectively. The right-hand side of \eqref{eq:F10} has zero mean in each variable and differs from $F_{t}$ by an additive term. Hence, by \eqref{eq:A1}, it equals $B_{t}$. When the two groups of initial conditions are dependent, conditional averaging generally fails to produce this cancellation (\citework{Chastaing2012}{Chastaing et al., 2012}).
+
+To relate the root mean square of the joint response to the mixed difference, draw $X_{1},X_{2},Y_{1},Y_{2}$ independently from their respective uniform distributions and write $\mathbb{E}$ for expectation over the four draws. For $g\in H_{E}$, define the mixed difference $\delta g$ as in \eqref{eq:F1}. The additive terms cancel, so $\delta F_{t}=\delta B_{t}$. In the expansion of $\left\lvert \delta B_{t}\right\rvert^{2}$, two factors that share one variable are conditionally independent given that variable and have zero conditional means. Distinct factors with no shared variable are independent and have zero means. Thus, all cross terms have zero expectation. The four squared terms are identically distributed, giving \eqref{eq:F11}. Setting $\sigma \left(g\right)=\left(\mathbb{E}\left\lvert \delta g\right\rvert^{2}/4\right)^{1/2}$, we obtain $\sigma \left(g\right)=\Vert P_{\mathcal{A}_{E}^{\perp}}g\Vert_{H_{E}}/\sqrt{|E|}$ by the same argument.
+
+We now apply this identity to the three-body observables in Section~3.2. Suppose $\overline{E}$ is compact and collision-free. Smoothness of the flow makes the remainders in \eqref{eq:F7} and \eqref{eq:F9} uniform in the initial conditions. Write $A_{\parallel}=A\cdot q/r_{12}$ for the radial tidal acceleration. By \eqref{eq:A3}, the root mean square of the joint response is $S_{f}\left(T\right)=D_{0,2}$. Applying the projection $P_{\mathcal{A}_{E}^{\perp}}$ to the Taylor expansions of the two observables, we find that the coefficients of $t^{2}$ and $t$ are $P_{\mathcal{A}_{E}^{\perp}}A_{\parallel}/2$ and $P_{\mathcal{A}_{E}^{\perp}}L\left(e^{2}\right)$, respectively. For $j=2,1$, the root mean square of $t^{j}$ on $\left[0,T\right]$ is $T^{j}/\sqrt{2j+1}$. The reverse triangle inequality now yields \eqref{eq:F12}.
+
+\subsection{A discrete-time lower bound for the cosine family}
+
+To bound the number of curves required by the cosine family of Appendix~F.2, take $F_{t}=\cos \left(2\pi t\left(x+y\right)\right)$ on $E=\left[0,1\right]^{2}$. For each positive integer $n$, direct integration gives $B_{n}=F_{n}$, and $\{\sqrt{2}F_{n}\}_{n\ge 1}$ is an orthonormal system in $H_{E}$. Suppose an approximation of the form \eqref{eq:1} with $r$ terms satisfies $d\left(t\right)\le \varepsilon$ throughout the observation window. Let $P$ be the orthogonal projection onto the span of the projected weights $P_{\mathcal{A}_{E}^{\perp}}A_{j}$, and set $N=\lfloor T\rfloor$. For $1\le n\le N$, we have $\Vert F_{n}-PF_{n}\Vert_{2}\le \varepsilon$. Combining this bound with Bessel's inequality gives
+\begin{equation}
+  N\left(1-2\varepsilon^{2}\right)\le \sum_{n=1}^{N} \Vert P\left(\sqrt{2}F_{n}\right)\Vert_{2}^{2}\le r.
+  \tag{A4}\label{eq:A4}
+\end{equation}

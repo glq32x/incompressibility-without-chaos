@@ -1,0 +1,128 @@
+\setcounter{figure}{0}\renewcommand{\thefigure}{F\arabic{figure}}\renewcommand{\theHfigure}{appF.\arabic{figure}}
+\section{Examples and counterexamples}
+
+\subsection{Four Earth--Moon distance curves and the solar tide at alignment}
+
+Using the initial-state grouping $X,Y$ of Section~3.2, denote the Earth--Moon separation at time $t$ by $F_{t}\left(X,Y\right)$. Choose two inner initial states $X_{1},X_{2}$ and two outer initial states $Y_{1},Y_{2}$, and write $F_{ij}=F_{t}\left(X_{i},Y_{j}\right)$ for $i,j\in \{1,2\}$. For each inner initial state, we compute how the separation changes as the outer initial state changes from $Y_{1}$ to $Y_{2}$. Subtracting these two changes isolates the joint effect and gives the mixed difference
+\begin{equation}
+  \delta F_{t}=\left(F_{22}-F_{21}\right)-\left(F_{12}-F_{11}\right).
+  \tag{F1}\label{eq:F1}
+\end{equation}
+
+Every prediction of the form $u_{t}\left(X\right)+v_{t}\left(Y\right)$ cancels exactly in \eqref{eq:F1}. With equal weights on all four combinations, we obtain the residual matrix $B\left(t\right)$ of the additive least-squares fit by double centering. Subtracting the row and column means from each entry and adding back the grand mean gives
+\begin{equation}
+  B\left(t\right)=\frac{\delta F_{t}}{4}\left(\begin{matrix}1 &-1 \\-1 & 1\end{matrix}\right).
+  \tag{F2}\label{eq:F2}
+\end{equation}
+
+The root mean square of the four residuals is therefore $|\delta F_{t}|/4$. If $\delta F_{t}$ is nonzero at any time, a sum of one-sided terms cannot reproduce all four curves exactly. Yet \eqref{eq:F2} shows that a single time curve $\delta F_{t}$ suffices to represent all four residuals.
+
+To determine how the mixed difference evolves at short times, let $m_{1},m_{2},m_{3}$ denote the masses of the Earth, Moon, and Sun, respectively. Let $q$ point from the Earth to the Moon and $R$ from the Sun to the Earth--Moon barycenter. Write $r_{12}=\Vert q\Vert$ for the Earth--Moon separation and set $r=r_{12}\left(0\right)$ and $R_{0}=\Vert R\left(0\right)\Vert$ at the initial time. Subtracting the equation of motion of the Earth from that of the Moon gives
+\begin{equation}
+  \ddot{q}=-Gm_{12}g\left(q\right)+A,\qquad A=Gm_{3}\left[g\left(u\right)-g\left(w\right)\right].
+  \tag{F3}\label{eq:F3}
+\end{equation}
+
+Let $\psi$ be the angle between $q$ and $R$. The radial component of the differential solar acceleration $A$ is $A_{\parallel}=A\cdot q/r_{12}$. All quantities in Equations \eqref{eq:F4}--\eqref{eq:F6} are evaluated at the initial time. For $r/R_{0}\ll 1$, expanding $g$ about $R$ gives
+\begin{equation}
+  A_{\parallel}=\frac{Gm_{3}r}{R_{0}^{3}}\left(3\cos^{2}\psi-1\right)+O\left(\frac{Gm_{3}r^{2}}{R_{0}^{4}}\right).
+  \tag{F4}\label{eq:F4}
+\end{equation}
+
+Figure~\ref{fig:F1} illustrates the leading term in \eqref{eq:F4}. In this approximation, the solar tide stretches the binary along the Earth--Moon axis when the three bodies are collinear and compresses it along that axis when $q$ and $R$ are perpendicular.
+
+\paperfigure{figF1_radial_tide}{Effect of the solar tide on the relative motion of the Earth and Moon. (a) Relative position vectors $q,R$ and the angle $\psi$ between them. Distances and masses are not to scale. (b) The dimensionless factor $3\cos^{2}\psi-1$ in the leading term of \eqref{eq:F4} vanishes when $\cos^{2}\psi=1/3$.}{F1}
+
+To determine the sign of $\delta A_{\parallel}$, take $q$ and $R$ to point in the same direction, with $0<r<R_{0}$. Equation \eqref{eq:F3} then gives the exact relations
+\begin{equation}
+  \begin{aligned}\ddot{r}_{12}\left(0\right)&=\frac{\Vert v\Vert^{2}-\dot{r}_{12}\left(0\right)^{2}}{r}-\frac{Gm_{12}}{r^{2}}+A_{\parallel},\\  A_{\parallel}&=Gm_{3}\left[\frac{1}{\left(R_{0}-a_{2}r\right)^{2}}-\frac{1}{\left(R_{0}+a_{1}r\right)^{2}}\right].\end{aligned}
+  \tag{F5}\label{eq:F5}
+\end{equation}
+
+Fix the direction of alignment and the initial velocity $v\left(0\right)$. In \eqref{eq:F5}, $A_{\parallel}$ is the only term in the radial acceleration that depends on both $r$ and $R_{0}$. Taking the mixed derivative with respect to the two initial distances gives
+\begin{equation}
+  \partial_{r}\partial_{R_{0}}A_{\parallel}=-6Gm_{3}\left[\frac{a_{2}}{\left(R_{0}-a_{2}r\right)^{4}}+\frac{a_{1}}{\left(R_{0}+a_{1}r\right)^{4}}\right]<0.
+  \tag{F6}\label{eq:F6}
+\end{equation}
+
+Choose initial inner and outer distances $r_{i},R_{0,j}$ satisfying $0<r_{1}<r_{2}<R_{0,1}<R_{0,2}$. Integrating \eqref{eq:F6} over the resulting rectangle and applying \eqref{eq:F1} yields $\delta A_{\parallel}<0$. Thus, for a given increase in the initial outer distance, the initial tidal stretching decreases more when the Earth and Moon are farther apart. This sign follows from the exact differential acceleration.
+
+In a general configuration, the initial separation $r_{12}\left(0\right)$ and its initial rate of change depend only on $X$. By \eqref{eq:F3}, the only term in $\ddot{r}_{12}\left(0\right)$ that depends on both $X$ and $Y$ is $A_{\parallel}\left(0\right)$. Taylor expansion along the four trajectories in \eqref{eq:F1} therefore gives
+\begin{equation}
+  \delta r_{12}\left(t\right)=\frac{t^{2}}{2}\delta A_{\parallel}\left(0\right)+O\left(t^{3}\right),\qquad r_{12}\left(t\right)=\Vert q\left(t\right)\Vert.
+  \tag{F7}\label{eq:F7}
+\end{equation}
+
+The shape of the inner orbit can respond earlier. Set $\mu=Gm_{12}$. In terms of the Keplerian energy $\mathcal{H}_{0}$ and angular momentum $\ell$, both per unit reduced mass, the squared osculating eccentricity $e^{2}$ is given by
+\begin{equation}
+  \mathcal{H}_{0}=\frac{\Vert v\Vert^{2}}{2}-\frac{\mu}{r_{12}},\qquad \ell=q\times v,\qquad e^{2}=1+\frac{2\mathcal{H}_{0}\Vert \ell \Vert^{2}}{\mu^{2}}.
+  \tag{F8}\label{eq:F8}
+\end{equation}
+
+By \eqref{eq:F3}, the differential solar acceleration does work and exerts a torque, so $\dot{\mathcal{H}}_{0}=v\cdot A$ and $\dot{\ell}=q\times A$. Since $e^{2}\left(0\right)$ depends only on $X$, Equations \eqref{eq:F8} and \eqref{eq:D2} give
+\begin{equation}
+  \delta \left(e^{2}\right)\left(t\right)=t\,\delta L\left(e^{2}\right)\left(0\right)+O\left(t^{2}\right),\qquad L\left(e^{2}\right)=\frac{d}{dt}e^{2}.
+  \tag{F9}\label{eq:F9}
+\end{equation}
+
+Equations \eqref{eq:F7} and \eqref{eq:F9} show that the differential acceleration $A$ affects position through two integrations in time. Since $e^{2}$ also depends on velocity, it can respond at first order in time. The corresponding coefficients may vanish in special configurations.
+
+To extend the comparison from four trajectories to the full family of initial states, use the uniform distribution on the product set $E=E_{X}\times E_{Y}$. With the averaging operators $\mathbb{E}_{X},\mathbb{E}_{Y},\mathbb{E}_{X,Y}$ of Appendix~A.2, the joint response $B_{t}$ is
+\begin{equation}
+  B_{t}=F_{t}-\mathbb{E}_{X}F_{t}-\mathbb{E}_{Y}F_{t}+\mathbb{E}_{X,Y}F_{t}.
+  \tag{F10}\label{eq:F10}
+\end{equation}
+
+Next, draw $X_{1},X_{2},Y_{1},Y_{2}$ independently and let $\mathbb{E}$ denote expectation over all four draws. Appendix~A.2 gives
+\begin{equation}
+  \mathbb{E}_{X,Y}{|B_{t}|}^{2}=\frac{1}{4}\mathbb{E}{|\delta F_{t}|}^{2}.
+  \tag{F11}\label{eq:F11}
+\end{equation}
+
+Equation \eqref{eq:F2} gives the residuals at the four corners of a fixed rectangle. Equation \eqref{eq:F11} relates the mean square of the joint response to the mean squared mixed difference over randomly sampled rectangles. Assume that $\overline{E}$ is compact and collision-free and use the definition of $\sigma \left(g\right)$ in Appendix~A.2. For the observable $f$, denote the root mean square of the joint response by $S_{f}\left(T\right)$, where $S_{f}\left(T\right)^{2}=T^{-1}\int_{0}^{T} \mathbb{E}_{X,Y}\left\lvert B_{t}\right\rvert^{2}\,dt$. Appendix~A.2 then gives, as $T\downarrow 0$,
+\begin{equation}
+  S_{r_{12}}\left(T\right)=\frac{\sigma \left(A_{\parallel}\right)}{2\sqrt{5}}T^{2}+O\left(T^{3}\right),\qquad S_{e^{2}}\left(T\right)=\frac{\sigma \left(L\left(e^{2}\right)\right)}{\sqrt{3}}T+O\left(T^{2}\right).
+  \tag{F12}\label{eq:F12}
+\end{equation}
+
+In \eqref{eq:F12}, both $A_{\parallel}$ and $L\left(e^{2}\right)$ are evaluated at the initial time.
+
+\subsection{Phase accumulation and a dimension bound for the cosine family}
+
+To examine the phase difference induced by a frequency offset, take $x,y$ to be independent and uniformly distributed on $\left[0,1\right]$, and set $F_{t}=\cos \left(2\pi t\left(x+y\right)\right)$. Figure~\ref{fig:F2}(a) compares two time curves. Panel (b) compares the functions $F_{1}$ and $F_{4}$ of the initial state.
+
+\paperfigure{figF2_cosines}{Phase accumulation due to a frequency difference. (a) The two signals have frequencies $1$ and $1.05$, a difference of 5\%. They are in antiphase after ten time units. (b) At integer times the observable depends on $x+y$ only through its fractional part $s$. The curves at times $1$ and $4$ are orthogonal on $\left[0,1\right]$.}{F2}
+
+At each positive integer time $n$, the observable $F_{n}$ has zero mean in either variable, and the observables for distinct values of $n$ are pairwise orthogonal. Thus, if an $r$-term approximation satisfies $d\left(t\right)\le \varepsilon$ for every $t\in\left[0,T\right]$, then \eqref{eq:A4} in Appendix~A.3 gives $r\ge \lfloor T\rfloor \left(1-2\varepsilon^{2}\right)$. Since the integer times form a set of measure zero, this argument gives a lower bound only for the worst-time error criterion.
+
+\subsection{Dependence on the grouping of initial variables in an integrable~quartic~oscillator}
+
+In the family of quartic oscillators (\citework{Gutierrez2007}{Gutiérrez et al., 2007}), set the coupling parameter to 3 and fix the observable $f\left(z\right)=x$. The Hamiltonian is
+\begin{equation}
+  \mathcal{H}=\frac{\pi_{x}^{2}+\pi_{y}^{2}}{2}+\frac{x^{4}+6x^{2}y^{2}+y^{4}}{4}.
+  \tag{F13}\label{eq:F13}
+\end{equation}
+
+Make the orthogonal change of coordinates $u=\left(x+y\right)/\sqrt{2}$, $v=\left(x-y\right)/\sqrt{2}$, and apply the same transformation to the momenta to obtain $\pi_{u},\pi_{v}$. The Hamiltonian in \eqref{eq:F13} then separates into two independent systems with one degree of freedom each. Denoting initial values by the subscript $0$, we obtain
+\begin{equation}
+  \mathcal{H}=\frac{\pi_{u}^{2}+u^{4}}{2}+\frac{\pi_{v}^{2}+v^{4}}{2},\qquad x\left(t\right)=\frac{u\left(t;u_{0},\pi_{u,0}\right)+v\left(t;v_{0},\pi_{v,0}\right)}{\sqrt{2}}.
+  \tag{F14}\label{eq:F14}
+\end{equation}
+
+The two subsystem energies Poisson-commute and are functionally independent almost everywhere. Let $u_{A}\left(t\right)$ be the solution of $\ddot{u}=-2u^{3}$ for an oscillator released from rest at $u=A>0$, and let $P_{A}$ be its period. Setting $U\left(t\right)=u_{1}\left(t\right)$ and rescaling gives
+\begin{equation}
+  u_{A}\left(t\right)=AU\left(At\right),\qquad P_{A}=P_{1}/A.
+  \tag{F15}\label{eq:F15}
+\end{equation}
+
+As Figure~\ref{fig:F3} shows, even a small difference in amplitude causes the two oscillators to drift out of phase. For the grouping $\left(u,\pi_{u}\right)$ and $\left(v,\pi_{v}\right)$, \eqref{eq:F14} expresses $x\left(t\right)$ as a sum of two one-sided terms, so $B_{t}\equiv 0$. This conclusion uses both the decoupling of the dynamics and the additivity of the observable.
+
+\paperfigure{figF3_quartic}{Grouping of initial variables and phase evolution in the quartic oscillator. (a) Equipotential curve $V=1$ and the two sets of coordinate axes. (b) Normalized displacements at two amplitudes, with time measured in units of $P_{1}$. The curves follow \eqref{eq:F15}.}{F3}
+
+Keep the dynamics, observable, and initial distribution fixed, but group the initial variables as $X=\left(x,\pi_{x}\right)$ and $Y=\left(y,\pi_{y}\right)$. Take $E=\mathcal{C}=\{\mathcal{H}\le E_{0}\}$ with $E_{0}>0$. Energy conservation ensures that this compact set of positive volume satisfies \eqref{eq:4} for all time. Here $k=4$, $Lf=\pi_{x}$, and $V_{xy}=6xy$. The last two quantities are nonzero almost everywhere. By Theorem~1, for any sufficiently small fixed $\varepsilon >0$,
+\begin{equation}
+  R_{p}^{\left(X,Y\right)}=\Theta_{\varepsilon}\left(T\right),\qquad R_{p}^{\left(u,v\right)}=0,\qquad p=2,\infty.
+  \tag{F16}\label{eq:F16}
+\end{equation}
+
+The superscripts in \eqref{eq:F16} indicate how the initial variables are grouped. Each group includes the corresponding conjugate momentum. For a rotation through an angle $\theta \in \mathbb{R}$, set $a=u\cos \theta+v\sin \theta$ and $b=-u\sin \theta+v\cos \theta$ and rotate the momenta in the same way. Then $V_{ab}=3\sin \left(2\theta \right)\left(v^{2}-u^{2}\right)$. For $\theta \in \left(\pi /2\right)\mathbb{Z}$, the transformation merely permutes the groups or changes signs, so the temporal rank remains zero. At all other angles, $V_{ab}$ vanishes only on $v=\pm u$. Thus, for each such fixed angle $\theta$, the temporal rank grows linearly, with a tolerance threshold that may depend on $\theta$.

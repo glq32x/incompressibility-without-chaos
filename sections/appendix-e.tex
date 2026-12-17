@@ -1,0 +1,13 @@
+\section{Proof dependencies and scope}
+
+\subsection{Use of arithmetic tensor geometry}
+
+The proofs of Theorem~1 and Lemma~3 are independent of the spectral functional estimates from arithmetic tensor geometry (\citework{OpenAI2026b}{OpenAI, 2026b}). In \eqref{eq:C8} we use results from the version dated 11 December 2026 to convert the lower bound on absolute correlation in Lemma~3 into a lower bound on wiring cost. Theorem~5.8 of that work provides the modular spectral 2-flat required by its Theorem~8.3. In particular, for the finite-dimensional complex tensor $\mathsf{X}$ obtained in Lemma~3, Theorem~8.3 uses the absolute correlation $\gamma$ to bound $\mathcal{P}\left(\mathsf{X}\right)$ from below. Equation (16.1) of that work then gives the spectral value of the diagonal tensor representing a shared index, and (16.2) bounds the value of a sum of network terms. Appendix~C.6 gives an independent proof for three terminals at the vertices of an equilateral triangle and a counterexample with an interior terminal.
+
+\subsection{Physical parameters, information costs, and discrete observations}
+
+To apply the existence results of Appendix~D to the Sun--Earth--Moon system with its actual masses and initial conditions near the J2000 values, we must determine the relevant parameter thresholds separately. Even if a trajectory and a nearby trajectory show no exponential separation over a million years, applying Theorem~1 still requires verifying that all orbits in the family remain in a common collision-free compact set $\mathcal{C}$ throughout the observation window and that the set of initial conditions satisfies the volume bound $\left\lvert E\right\rvert \ge v_{*}$. A concrete lower bound on the error from \eqref{eq:6} also requires a positive lower bound on $a$ and upper bounds on $b$ and $c$.
+
+The wiring cost $W_{j}$ in \eqref{eq:11} is determined by the edge lengths and the number of possible values of each shared index. It does not account for the cost of local computations or the precision of the coefficients. Furthermore, if the two groups of initial conditions $X,Y$ are assigned to different terminals, a single terminal may lack the information needed to apply the projection $P_{\mathcal{A}_{E}^{\perp}}$ in \eqref{eq:A1}. The conditions for applying Theorem~2 then change.
+
+Finally, consider discrete observations on an equally weighted product grid with $n_{X}$ choices of $X$ and $n_{Y}$ choices of $Y$. Double centering sets all row and column sums to zero. One constraint is redundant because the sum of the row sums equals the sum of the column sums. The residual space therefore has dimension $\left(n_{X}-1\right)\left(n_{Y}-1\right)$, which bounds the temporal rank $R_{p}$ from above on the fixed grid.

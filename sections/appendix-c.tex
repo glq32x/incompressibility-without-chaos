@@ -1,0 +1,117 @@
+\section{Shared frequencies and tensor networks}
+
+\subsection{Extracting common frequencies from the interval durations}
+
+\result{Lemma~3}{Shared frequencies under local maps} Suppose the hypotheses of Theorem~1 hold and fix the number of intervals $n\ge 2$. For all sufficiently large $T$, one can choose an integer $N$ of order $T$ and linear maps of uniformly bounded norm, one at each terminal. For $\mathcal{G}_{T}$ and every approximation within tolerance, the image under these maps has absolute correlation with the standard diagonal tensor $\mathsf{D}_{N}$ bounded away from zero. Specifically, the absolute correlation $\gamma$ has a common lower bound $\gamma_{0}>0$ for all sufficiently small tolerances $\varepsilon$. The tolerance threshold and $\gamma_{0}$ are independent of $T,E$.
+
+To prove Lemma~3, we first consider the distribution of the sum of the interval durations. Let $H=L^{2}\left(E,dz/|E|;\mathbb{C}\right)$ and denote the probability density of $\bar{s}$ in \eqref{eq:10} by $\omega_{n}$. The durations are independent and uniformly distributed, so the density of the total duration $T\bar{s}$ on $\left[0,T\right]$ is the convolution of the individual densities. To account for this weight, set $U\left(x\right)=\omega_{n}\left(x\right)B_{Tx}$ for $0\le x\le 1$. Fix a constant $K>0$ as specified in Section~C.2 and take $m=\lceil KT\rceil$ and $N=2m+1$. For $\nu \in \mathbb{Z}$, denote the corresponding Fourier coefficient of $U$ by $d_{\nu}$. Use the vectors $d_{\nu}$ with $\left\lvert \nu \right\rvert \le m$ as the columns of $D:\mathbb{C}^{N}\to H$ and apply the same map $\mathcal{L}:L^{2}\left(\left[0,1\right];\mathbb{C}\right)\to \mathbb{C}^{N}$ at each duration terminal. Explicitly,
+\begin{equation}
+  d_{\nu}=\int_{0}^{1} U\left(x\right)e^{-2\pi i\nu x}\,dx,\qquad \left(\mathcal{L}u\right)_{\nu}=\int_{0}^{1} u\left(s\right)e^{-2\pi i\nu s/n}\,ds,\quad |\nu |\le m.
+  \tag{C1}\label{eq:C1}
+\end{equation}
+
+Extend $u$ in \eqref{eq:C1} by zero to $\left[0,n\right]$. Parseval's identity gives $\Vert \mathcal{L}\Vert \le \sqrt{n}$. When all duration terminals select the same frequency index $\nu$, the exponential factors multiply to $e^{-2\pi i\nu \bar{s}}$. Integration against the law of $\bar{s}$ therefore gives exactly $d_{\nu}$. Now take the polar decomposition $D=Z|D|$, where $Z$ is a partial isometry, and apply $Z^{*}$ at the initial-state terminal. Denote the standard orthonormal basis of $\mathbb{C}^{N}$ by $\left(e_{\nu}\right)_{\left\lvert \nu \right\rvert \le m}$ and set $\Lambda=Z^{*}\otimes \mathcal{L}^{\otimes n}$ and $\mathsf{D}_{N}=\sum_{\nu=-m}^{m} e_{\nu}^{\otimes \left(n+1\right)}$. With the inner product linear in its first argument, we obtain
+\begin{equation}
+  \langle \Lambda \mathcal{G}_{T},\mathsf{D}_{N}\rangle=\sum_{|\nu |\le m} \left(Z^{*}d_{\nu}\right)_{\nu}=\operatorname{tr}|D|=\Vert D\Vert_{*}.
+  \tag{C2}\label{eq:C2}
+\end{equation}
+
+Here $\Vert D\Vert_{*}$ is the nuclear norm of $D$, the sum of its singular values, and $\Vert \cdot \Vert_{F}$ denotes the Frobenius norm. To assess how approximation error affects the components with matching frequencies, let $\hat{\mathcal{G}}$ be any approximation with root mean square error at most $\varepsilon$ under the product probability measure of Section~4.1, and set $\mathsf{X}=\Lambda \hat{\mathcal{G}}$. It remains to prove the correlation bound
+\begin{equation}
+  \gamma=\frac{|\langle \mathsf{X},\mathsf{D}_{N}\rangle |}{\Vert \mathsf{X}\Vert_{F}\sqrt{N}}\ge \gamma_{0}>0.
+  \tag{C3}\label{eq:C3}
+\end{equation}
+
+\subsection{A lower bound on the tail sum of the weighted spectrum}
+
+To estimate this tail sum, set $M_{0}=\max_{\mathcal{C}}|f|$, so that $\Vert B_{t}\Vert_{H}\le M_{0}$. Convolving $n$ uniform densities and rescaling gives a density $\omega_{n}$ that is Lipschitz on $\left[0,1\right]$, vanishes at both endpoints and is strictly positive in the interior.
+
+Take $r_{0}=\lfloor aT/\left(4b\right)\rfloor$. By \eqref{eq:6}, for all sufficiently large $T$ we have $D_{r_{0},2}^{2}\ge a/2$. Complexification preserves the optimal mean square error because the eigenbasis of the real covariance operator remains an eigenbasis after complexification. Choose $0<\delta <1/2$ such that $2\delta M_{0}^{2}\le a/4$ and set $\omega_{*}=\min_{\left[\delta,1-\delta \right]}\omega_{n}>0$. Write $I$ for the identity on $H$. For any orthogonal projection of rank at most $r_{0}$, say $P'$, equation \eqref{eq:A3} gives $\int_{0}^{1} \Vert \left(I-P'\right)B_{Tx}\Vert_{H}^{2}\,dx\ge a/2$. Removing the two end intervals of combined length $2\delta$ reduces the integral by at most $a/4$. Parseval's identity therefore yields
+\begin{equation}
+  \sum_{\nu \in \mathbb{Z}} \Vert \left(I-P'\right)d_{\nu}\Vert_{H}^{2}=\int_{0}^{1} \Vert \left(I-P'\right)U\left(x\right)\Vert_{H}^{2}\,dx\ge \omega_{*}^{2}a/4.
+  \tag{C4}\label{eq:C4}
+\end{equation}
+
+To control the truncation error, set $C_{n}=\Vert \omega_{n}\Vert_{\infty}+\Vert \omega_{n}'\Vert_{\infty}$. The estimate $\Vert B_{t}-B_{s}\Vert_{H}\le M\left\lvert t-s\right\rvert$ and the product rule give $\Vert U'\Vert_{L^{2}}\le C_{n}\left(M_{0}+TM\right)$. Since $U\left(0\right)=U\left(1\right)=0$, applying Parseval's identity to the weak derivative $U'$ yields
+\begin{equation}
+  \sum_{|\nu |>m} \Vert d_{\nu}\Vert_{H}^{2}\le \frac{C_{n}^{2}\left(M_{0}+TM\right)^{2}}{4\pi^{2}m^{2}}.
+  \tag{C5}\label{eq:C5}
+\end{equation}
+
+Choose a constant $K>a/\left(4b\right)$ large enough that, with $m=\lceil KT\rceil$, the right-hand side of \eqref{eq:C5} is at most $\eta_{1}=\omega_{*}^{2}a/8$. Let $\sigma_{j}\left(D\right)$ denote the singular values of $D$, indexed by $j$ in nonincreasing order. In \eqref{eq:C4}, take $P'$ to be the orthogonal projection onto the span of the first $r_{0}$ left singular vectors. Subtracting the tail bound \eqref{eq:C5} gives
+\begin{equation}
+  \eta_{1}\le \sum_{j>r_{0}} \sigma_{j}\left(D\right)^{2}\le \sigma_{r_{0}+1}\left(D\right)\Vert D\Vert_{*}\le \frac{\Vert D\Vert_{*}^{2}}{r_{0}+1}.
+  \tag{C6}\label{eq:C6}
+\end{equation}
+
+This yields the required lower bound on the nuclear norm. Since $r_{0}+1$ and $N$ are of the same order, we can choose $\lambda_{0}>0$ such that $\Vert D\Vert_{*}\ge \lambda_{0}\sqrt{N}$.
+
+\subsection{Stability of the correlation and lower bounds on wiring cost}
+
+To extend the nuclear norm estimate to all approximations within tolerance, use $\Vert \Lambda \Vert \le L_{n}=n^{n/2}$ to obtain $\Vert \mathsf{X}-\Lambda \mathcal{G}_{T}\Vert_{F}\le L_{n}\varepsilon$ and $\Vert \mathsf{X}\Vert_{F}\le L_{n}\left(M_{0}+\varepsilon \right)$. Since $\Vert \mathsf{D}_{N}\Vert_{F}=\sqrt{N}$, whenever $\varepsilon \le \lambda_{0}/\left(2L_{n}\right)$, equation \eqref{eq:C2} and the lower bound following \eqref{eq:C6} give
+\begin{equation}
+  \gamma \ge \frac{\lambda_{0}-L_{n}\varepsilon}{L_{n}\left(M_{0}+\varepsilon \right)}>0.
+  \tag{C7}\label{eq:C7}
+\end{equation}
+
+By \eqref{eq:C7}, we may take $\gamma_{0}=\lambda_{0}/\left(2L_{n}M_{0}+\lambda_{0}\right)$. The map $\Lambda$ depends only on the target family of observations, so this bound holds simultaneously for all approximations within tolerance. This proves Lemma~3.
+
+Equation \eqref{eq:C2} sums over matching frequencies, whereas the denominator in \eqref{eq:C3} also includes components with unequal frequencies. Removing the latter would require a joint projection across terminals. To keep the maps local, we combine the formula for the spectral value of a diagonal tensor (\citework{OpenAI2026a}{OpenAI, 2026a}) with a correlation bound for the approximating tensor.
+
+Let $\mathcal{P}$ denote the pointwise supremum of all spectral functionals over the complex field that are compatible on the entire plane (\citework{OpenAI2026b}{OpenAI, 2026b}). The diagonal tensor $\mathsf{D}_{N}$ represents a single index shared by all terminals. Its spectral value $\Delta \log_{2}N$ is a lower bound on the wiring cost of generating the tensor exactly with one network term. To bound the cost of approximation by a sum of network terms, we apply Theorem~8.3 of that work to $\mathsf{X}$ and $\mathsf{D}_{N}$ and then use its equations (16.1) and (16.2). This gives
+\begin{equation}
+  \Delta \log_{2}\left(N\gamma^{2}\right)\le \mathcal{P}\left(\mathsf{X}\right)\le \Delta \log_{2}\left(\sum_{j=1}^{l} 2^{W_{j}/\Delta}\right).
+  \tag{C8}\label{eq:C8}
+\end{equation}
+
+For each network term $V_{j}$, the tensor product of the edge tensors has spectral value $W_{j}$. Local linear maps cannot increase this value. After contracting the auxiliary vertices and removing one-dimensional factors, we therefore obtain $\mathcal{P}\left(\Lambda V_{j}\right)\le W_{j}$. The network topology may vary from term to term. The resulting tensors are added in the tensor product space associated with the common set of output terminals. Thus \eqref{eq:C8} gives $\mathcal{B}\ge N\gamma^{2}\ge c_{1}T$, where $c_{1}$ may be taken to be $2K\gamma_{0}^{2}$. If $l\le J$, then $\mathcal{B}\le J\,2^{\max_{j}W_{j}/\Delta}$. Combining this inequality with $W_{j}\ge 0$ and taking the infimum proves the lower bound in Theorem~2 on the maximum cost per term for any terminal placement.
+
+More explicitly, each edge $e$ supplies the tensor $\sum_{i=1}^{d_{e}} e_{i}\otimes e_{i}$ at its endpoints, where $e_{i}$ is the standard basis vector of $\mathbb{C}^{d_{e}}$ with index $i$. Each terminal assigns a function to every tuple of incident indices. By linear extension, this defines a map from the tensor product of its incident factors to its local $L^{2}$ space. At each auxiliary vertex, the corresponding map takes values in $\mathbb{C}$. Since $X,Y$ share a terminal, the projection $P_{\mathcal{A}_{E}^{\perp}}$ in \eqref{eq:A1} acts at that terminal alone. We may therefore first approximate the original observable with arbitrary one-sided corrections and then project at the initial-state terminal. This gives an approximation to \eqref{eq:10} without increasing either the error or the wiring cost.
+
+\subsection{An upper bound from simple tensors}
+
+To obtain an upper bound of the same order, extend $x\mapsto B_{Tx}$ from $\left[0,1\right]$ to $\left[-1,1\right]$ by even reflection and then periodically with period 2. Write the Fourier coefficients as $h_{\nu}=\int_{0}^{1} B_{Tx}\cos \left(\pi \nu x\right)\,dx$ and the truncated sum as $P_{m}\left(x\right)=\sum_{|\nu |\le m} h_{\nu}e^{\pi i\nu x}$. Using $\Vert B_{t}-B_{s}\Vert_{H}\le M|t-s|$ and even symmetry, we apply Parseval's identity to the weak derivative of the extension to obtain
+\begin{equation}
+  \int_{0}^{1} \Vert B_{Tx}-P_{m}\left(x\right)\Vert_{H}^{2}\,dx\le \frac{M^{2}T^{2}}{\pi^{2}m^{2}}.
+  \tag{C9}\label{eq:C9}
+\end{equation}
+
+To estimate the error of the truncated sum evaluated at $\bar{s}$, we integrate the squared error against the corresponding density. This increases the bound in \eqref{eq:C9} by a factor of at most $\Vert \omega_{n}\Vert_{\infty}$. Taking $C_{\varepsilon}\ge 2M\sqrt{\Vert \omega_{n}\Vert_{\infty}}/\left(\pi \varepsilon \right)$ and $m=\lceil C_{\varepsilon}T\rceil$ thus reduces the root mean square error to at most $\varepsilon /2$. Each term has a phase factor of the form $\prod_{j=1}^{n} e^{\pi i\nu s_{j}/n}$, giving $r=2m+1$ simple tensors in all. Representing them separately gives $\mathcal{B}=r$.
+
+Each simple tensor is a product of an initial-state factor and one factor for each duration. The terminals can evaluate these factors independently, so $W_{j}=0$. Since $r=O_{\varepsilon}\left(T\right)$, this proves the upper bound in \eqref{eq:12}.
+
+\subsection{A cycle along the convex hull boundary}
+
+To control the cost per term for a fixed bound on the number of terms, we construct a cycle along the boundary of the convex hull. Suppose all $n+1$ terminals lie on the boundary. Join them in cyclic order. For collinear terminals, join them in order along the line and connect the last terminal back to the first. In either case the cycle has length $2\Delta$. Given an integer $J\ge 1$, divide the $r$ terms of Section~C.4 as evenly as possible into $l=\min \left(J,r\right)$ groups. Each group contains $s\le \lceil r/J\rceil$ terms and has an error budget of $\varepsilon /\left(2l\right)$. For group $j$, assign the same positive integer dimension $D$ to every edge and label the edge indices in cyclic order by $i_{1},\ldots,i_{n+1}\in \{1,\ldots,D\}$. Give each index tuple the weight $\rho^{A}$, where $0<\rho <1$ and the exponent $A$ is given by
+\begin{equation}
+  A=n\sum_{a=1}^{n} \left(i_{a+1}-i_{a}\right)^{2}-\left(i_{n+1}-i_{1}\right)^{2}\ge 0.
+  \tag{C10}\label{eq:C10}
+\end{equation}
+
+Each square in \eqref{eq:C10} involves only the two indices incident on one terminal, so the weight factors over the terminals. The equality condition in the Cauchy--Schwarz inequality gives $A=0$ if and only if $\left(i_{1},\ldots,i_{n+1}\right)$ is an arithmetic progression. To construct sufficiently many such progressions, choose a positive integer first term at most $D/2$ and an integer common difference in $\left[0,D/\left(2n\right)\right]$. There are at least $D/4$ choices for the first term and at least $D/\left(2n\right)$ choices for the common difference when $D\ge 2$. We can therefore take $D=\lceil \sqrt{8ns}\rceil$ and select $s$ progressions, one for each term in the group.
+
+An adjacent pair of indices at a specified position determines the entire arithmetic progression, as does the pair of first and last indices. Each terminal maps a selected pair to the corresponding local factor multiplied by the local weight and maps every other pair to zero. Each selected progression contributes once, and all unselected progressions contribute zero. Every other nonzero term has $A>0$ and thus vanishes in norm as $\rho \downarrow 0$. A related construction for three terminals appears in \citework{Kopparty2023}{Kopparty et al. (2023, Section~6)}. Since each group contains only finitely many terms, we may choose $\rho$ sufficiently small in each group so that the sum of the group errors is at most $\varepsilon /2$. Including the truncation error gives a total error of at most $\varepsilon$. Finally, the cycle length $2\Delta$ gives
+\begin{equation}
+  W_{j}=2\Delta \log_{2}D\le \Delta \log_{2}\lceil r/J\rceil+O_{n}\left(1\right)\le \Delta \left[\log_{2}\left(T/J\right)\right]_{+}+O_{\varepsilon}\left(1\right).
+  \tag{C11}\label{eq:C11}
+\end{equation}
+
+For fixed terminal placements, the remainder in \eqref{eq:C11} is uniform in $T,E,J$. At the terminal incident on the first and last edges, the local weight $\rho^{-\left(i_{n+1}-i_{1}\right)^{2}}$ can grow as $\rho$ decreases. The wiring cost in \eqref{eq:11} counts only edge lengths and dimensions and excludes coefficient precision. Combining \eqref{eq:C11} with the lower bound in Section~C.3 proves \eqref{eq:13} for these placements.
+
+\subsection{An independent lower bound for the triangle and a counterexample with an interior terminal}
+
+Consider a unit equilateral triangle with vertices $a_{1},a_{2},a_{3}$. Fix network $j$, give each edge capacity $\log_{2}d_{e}$, and let $\kappa_{i}$ be the minimum capacity of a cut separating terminal $a_{i}$ from the other two. For any point $x$ in the plane, set $\varphi_{i}\left(x\right)=\left(1/2-\Vert x-a_{i}\Vert \right)_{+}$. The three open disks of radius $1/2$ centered at the vertices are disjoint. Thus, for any two points $x,y$, the triangle inequality gives $\sum_{i} |\varphi_{i}\left(x\right)-\varphi_{i}\left(y\right)|\le \Vert x-y\Vert$. For $0<u<1/2$, the set $\{\varphi_{i}>u\}$ isolates terminal $a_{i}$. Integrate the cut capacity with respect to $u$. Each edge $e=xy$ crosses the cut on a parameter interval of length $\left\lvert \varphi_{i}\left(x\right)-\varphi_{i}\left(y\right)\right\rvert$, so
+\begin{equation}
+  \frac{1}{2}\sum_{i} \kappa_{i}\le \sum_{e=xy} \log_{2}d_{e}\sum_{i} |\varphi_{i}\left(x\right)-\varphi_{i}\left(y\right)|\le W_{j}.
+  \tag{C12}\label{eq:C12}
+\end{equation}
+
+By \eqref{eq:C12}, for each term we can choose a terminal $i$ with $\kappa_{i}\le 2W_{j}/3$. Enumerating the index assignments on a minimum cut shows that the flattening of $\Lambda V_{j}$ at that terminal has rank at most $2^{2W_{j}/3}$. For each terminal $i$, sum the column spaces of the corresponding flattenings over all terms assigned to it, and let $P_{i}$ be the orthogonal projection onto this sum. Write $I$ for the identity on the relevant space. Setting $Q=\bigotimes_{i}\left(I-P_{i}\right)$ gives $Q\mathsf{X}=0$. In the positive semidefinite order, $I-Q$ is bounded above by the sum of the three single-terminal projections, each extended by the identity on the other two terminal spaces. Each single-terminal flattening of $\mathsf{D}_{N}$ has all its nonzero singular values equal to 1. Combining these facts with the Cauchy--Schwarz inequality gives
+\begin{equation}
+  N\gamma^{2}\le \Vert \left(I-Q\right)\mathsf{D}_{N}\Vert_{F}^{2}\le \sum_{i} \operatorname{rank}P_{i}\le \sum_{j} 2^{2W_{j}/3}.
+  \tag{C13}\label{eq:C13}
+\end{equation}
+
+This slice estimate can be compared with known inequalities for slice rank (\citework{Cochrane2022}{Cochrane, 2022}, Propositions 4.5 and 4.24). For the rectangle in Figure~\ref{fig:2}, this argument requires the two open disks centered at the endpoints of each short side to be disjoint. Their radii therefore sum to at most 1. This cut argument therefore gives a coefficient of at most 2, whereas \eqref{eq:C8} gives 3.
+
+The upper bound in \eqref{eq:13} can fail when a terminal lies in the interior of the convex hull. Consider the quartic oscillator in Section~F.3 with the grouping $\left(X,Y\right)$. Fix a sufficiently small tolerance $\varepsilon >0$ and split the observation into $n=8$ intervals. Place the nine terminals at $\{0,1,2\}^{2}$, so that $\Delta=4$. The open disks of radius $1/2$ centered at these terminals are pairwise disjoint. By the same argument as in \eqref{eq:C12}, we can choose a terminal for each term such that $\kappa_{i}\le 2W_{j}/9$. Applying the projection estimate \eqref{eq:C13} to all nine terminals yields $c_{1}T\le N\gamma^{2}\le \sum_{j=1}^{l} 2^{2W_{j}/9}$. Thus, for $J=1$ and sufficiently large $T$, we obtain $W_{\varepsilon}\left(T,E;1\right)\ge \left(9/2\right)\log_{2}\left(c_{1}T\right)$. The logarithmic coefficient in this lower bound strictly exceeds $\Delta$.

@@ -1,0 +1,25 @@
+{
+  "title": "Incompressibility without chaos: temporal rank and information-sharing cost in bounded quasiperiodic orbit families — An application to families of quasiperiodic orbits in the full spatial Newtonian three-body problem",
+  "creators": [
+    {
+      "name": "Gao, Liqun",
+      "affiliation": "School of Computer and Information Technology, Shanxi University, Taiyuan, China"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "R4.2",
+  "description": "In classical mechanics, the evolution of a single quasiperiodic orbit can be described in terms of finitely many fundamental frequencies. When these frequencies vary with the initial state, can a fixed number of shared time curves represent the entire family to a prescribed accuracy over arbitrarily long intervals? In the full spatial Newtonian three-body problem, we show that the required number can increase with observation time even for bounded motion in the absence of chaos. We remove the contributions attributable separately to the initial states of the inner and outer orbits. We define temporal rank as the minimum number of shared time curves needed to approximate the remaining joint response within a given tolerance. For positive-volume families of quasiperiodic orbits confined to a common collision-free compact set, we combine scale averaging with time differencing to prove that the temporal ranks of the inner binary separation and the squared osculating eccentricity both grow linearly with the observation time T at any sufficiently small fixed tolerance. The same growth law holds even when all curves are chosen anew for each window. Under Newtonian gravity, geometrically similar orbits evolve at rates that depend on their scale. Small differences in rate can accumulate into substantial phase differences that enter the joint response through tidal coupling. Under nondegeneracy conditions on the coupling and the observable, the law extends to Hamiltonians whose kinetic energy is a block-diagonal positive definite quadratic form with constant coefficients and whose potential is homogeneous of degree k ≠ 2. We then extract components with matching frequencies from the joint response across successive intervals. Using arithmetic tensor geometry, we derive a lower bound on the wiring cost of sharing their frequency indices. When the number of network terms has a fixed upper bound and all terminals lie on the boundary of their convex hull, the optimal maximum wiring cost per term is asymptotic to Δ log₂ T, where Δ is half the hull perimeter and T is the upper bound on the observation time. These results provide computational tools for estimating low-rank approximation errors in long-term ephemerides and comparing the costs of sharing information across different terminal configurations. They also provide a framework for characterizing the long-term complexity of regular motion through compressibility.",
+  "keywords": [
+    "Hamiltonian dynamics",
+    "temporal rank",
+    "three-body tides",
+    "scale conjugacy",
+    "arithmetic tensor geometry",
+    "quasiperiodic orbits",
+    "Newtonian three-body problem"
+  ],
+  "license": "cc-by-nc-4.0",
+  "access_right": "open",
+  "language": "eng"
+}
