@@ -7,7 +7,7 @@ Doctoral student, School of Computer and Information Technology
 Shanxi University, Taiyuan, China  
 [aliqungao@126.com](mailto:aliqungao@126.com)
 
-[English manuscript (PDF)](main.pdf) · [LaTeX source](main.tex) · [Six figures with captions (PDF)](plates.pdf) · [Figure data and methods](artwork/README.md)
+[English manuscript (PDF)](main.pdf) · [Zenodo record](https://zenodo.org/records/25338419) · [LaTeX source](main.tex) · [Six figures with captions (PDF)](plates.pdf) · [Figure data and methods](artwork/README.md)
 
 ![Phase drift on similar orbits, differential tidal acceleration, and the optimum two-curve RMS error for a separate cosine family](artwork/svg/fig1_mechanism.svg)
 
@@ -37,7 +37,7 @@ Run `python artwork/verify.py` with NumPy installed. The script checks the data 
 
 ## Citation
 
-Gao, Liqun (2026). *Incompressibility without chaos: temporal rank and information-sharing cost in bounded quasiperiodic orbit families — An application to families of quasiperiodic orbits in the full spatial Newtonian three-body problem*. Preprint, version R4.2.
+Gao, Liqun (2026). *Incompressibility without chaos: temporal rank and information-sharing cost in bounded quasiperiodic orbit families — An application to families of quasiperiodic orbits in the full spatial Newtonian three-body problem*. Preprint, version R4.2. Zenodo. [https://doi.org/10.5281/zenodo.25338419](https://doi.org/10.5281/zenodo.25338419)
 
 This English edition was checked against the Chinese manuscript R3.2. The two orbital sketches in Figure 1 illustrate Newtonian scaling and tidal coupling. The error curve in panel (c) is calculated for the cosine family in Appendix F.2. All six figures are supplied individually in PDF, SVG, PNG and TikZ formats.
 
